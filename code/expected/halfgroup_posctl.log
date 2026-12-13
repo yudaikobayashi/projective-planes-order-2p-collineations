@@ -1,0 +1,10 @@
+E q=4: group order 2 = q/2, matrix 4x4, Hadamard (H H^T = qI): True
+E q=8: group order 4 = q/2, matrix 8x8, Hadamard (H H^T = qI): True
+E q=16: group order 8 = q/2, matrix 16x16, Hadamard (H H^T = qI): True
+H q=5: group order 2, matrix 6x6, zeros 6, conference (C C^T = qI): True
+H q=7: group order 3, matrix 8x8, zeros 8, conference (C C^T = qI): True
+H q=9: group order 4, matrix 10x10, zeros 10, conference (C C^T = qI): True
+H q=11: group order 5, matrix 12x12, zeros 12, conference (C C^T = qI): True
+H q=13: group order 6, matrix 14x14, zeros 14, conference (C C^T = qI): True
+H q=25: group order 12, matrix 26x26, zeros 26, conference (C C^T = qI): True
+H q=27: group order 13, matrix 28x28, zeros 28, conference (C C^T = qI): True

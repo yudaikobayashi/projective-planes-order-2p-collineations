@@ -1,0 +1,170 @@
+selftest e0 vs hasse.trivial_component: ok
+== positive controls: PG(2,q) elation x -> x+z (all must pass) ==
+q=  4 p=2 k=2: BR True HUG True STDQ True HAD True
+q=  8 p=2 k=4: BR True HUG True STDQ True HAD True
+q=  9 p=3 k=3: BR True HUG True STDQ True HAD True
+q= 16 p=2 k=8: BR True HUG True STDQ True HAD True
+q= 25 p=5 k=5: BR True HUG True STDQ True HAD True
+q= 27 p=3 k=9: BR True HUG True STDQ True HAD True
+q= 32 p=2 k=16: BR True HUG True STDQ True HAD True
+q= 49 p=7 k=7: BR True HUG True STDQ True HAD True
+q= 64 p=2 k=32: BR True HUG True STDQ True HAD True
+q= 81 p=3 k=27: BR True HUG True STDQ True HAD True
+== controls for STDQ ==
+STD_3[6;2] rational: False
+STD_5[15;3] rational: False
+STD_3[15;5] rational: False
+STD_3[21;7] rational: False
+STD_2[4;2] rational: True
+STD_4[8;2] rational: True
+STD_3[9;3] rational: True
+STD_3[12;4] rational: True
+STD_3[18;6] rational: True
+== table n <= 100, p prime, p | n, k = n/p >= 2 ==
+n p k | BR HUG STDQ HAD | killed-by (BR-surviving n only)
+  4  2  2 | 1 1 1 1 | -
+  6  2  3 | 0 0 1 1 | HUG  (BR)
+  6  3  2 | 0 0 0 0 | HUG,STDQ,HAD  (BR)
+  8  2  4 | 1 1 1 1 | -
+  9  3  3 | 1 1 1 1 | -
+ 10  2  5 | 1 1 1 1 | -
+ 10  5  2 | 1 1 1 0 | HAD
+ 12  2  6 | 1 1 1 1 | -
+ 12  3  4 | 1 1 1 1 | -
+ 14  2  7 | 0 0 1 1 | HUG  (BR)
+ 14  7  2 | 0 0 0 0 | HUG,STDQ,HAD  (BR)
+ 15  3  5 | 1 0 0 1 | HUG,STDQ
+ 15  5  3 | 1 0 0 1 | HUG,STDQ
+ 16  2  8 | 1 1 1 1 | -
+ 18  2  9 | 1 1 1 1 | -
+ 18  3  6 | 1 1 1 1 | -
+ 20  2 10 | 1 1 1 1 | -
+ 20  5  4 | 1 1 1 1 | -
+ 21  3  7 | 0 0 0 1 | HUG,STDQ  (BR)
+ 21  7  3 | 0 0 1 1 | HUG  (BR)
+ 22  2 11 | 0 0 1 1 | HUG  (BR)
+ 22 11  2 | 0 0 0 0 | HUG,STDQ,HAD  (BR)
+ 24  2 12 | 1 1 1 1 | -
+ 24  3  8 | 1 1 1 1 | -
+ 25  5  5 | 1 1 1 1 | -
+ 26  2 13 | 1 1 1 1 | -
+ 26 13  2 | 1 1 1 0 | HAD
+ 27  3  9 | 1 1 1 1 | -
+ 28  2 14 | 1 1 1 1 | -
+ 28  7  4 | 1 1 1 1 | -
+ 30  2 15 | 0 0 1 1 | HUG  (BR)
+ 30  3 10 | 0 0 0 1 | HUG,STDQ  (BR)
+ 30  5  6 | 0 0 0 1 | HUG,STDQ  (BR)
+ 32  2 16 | 1 1 1 1 | -
+ 33  3 11 | 0 0 1 1 | HUG  (BR)
+ 33 11  3 | 0 0 0 1 | HUG,STDQ  (BR)
+ 34  2 17 | 1 1 1 1 | -
+ 34 17  2 | 1 1 1 0 | HAD
+ 35  5  7 | 1 0 0 1 | HUG,STDQ
+ 35  7  5 | 1 0 0 1 | HUG,STDQ
+ 36  2 18 | 1 1 1 1 | -
+ 36  3 12 | 1 1 1 1 | -
+ 38  2 19 | 0 0 1 1 | HUG  (BR)
+ 38 19  2 | 0 0 0 0 | HUG,STDQ,HAD  (BR)
+ 39  3 13 | 1 1 1 1 | -
+ 39 13  3 | 1 1 1 1 | -
+ 40  2 20 | 1 1 1 1 | -
+ 40  5  8 | 1 1 1 1 | -
+ 42  2 21 | 0 0 1 1 | HUG  (BR)
+ 42  3 14 | 0 0 0 1 | HUG,STDQ  (BR)
+ 42  7  6 | 0 0 0 1 | HUG,STDQ  (BR)
+ 44  2 22 | 1 1 1 1 | -
+ 44 11  4 | 1 1 1 1 | -
+ 45  3 15 | 1 0 0 1 | HUG,STDQ
+ 45  5  9 | 1 1 1 1 | -
+ 46  2 23 | 0 0 1 1 | HUG  (BR)
+ 46 23  2 | 0 0 0 0 | HUG,STDQ,HAD  (BR)
+ 48  2 24 | 1 1 1 1 | -
+ 48  3 16 | 1 1 1 1 | -
+ 49  7  7 | 1 1 1 1 | -
+ 50  2 25 | 1 1 1 1 | -
+ 50  5 10 | 1 1 1 1 | -
+ 51  3 17 | 1 0 0 1 | HUG,STDQ
+ 51 17  3 | 1 0 0 1 | HUG,STDQ
+ 52  2 26 | 1 1 1 1 | -
+ 52 13  4 | 1 1 1 1 | -
+ 54  2 27 | 0 0 1 1 | HUG  (BR)
+ 54  3 18 | 0 0 0 1 | HUG,STDQ  (BR)
+ 55  5 11 | 1 1 1 1 | -
+ 55 11  5 | 1 1 1 1 | -
+ 56  2 28 | 1 1 1 1 | -
+ 56  7  8 | 1 1 1 1 | -
+ 57  3 19 | 0 0 0 1 | HUG,STDQ  (BR)
+ 57 19  3 | 0 0 1 1 | HUG  (BR)
+ 58  2 29 | 1 1 1 1 | -
+ 58 29  2 | 1 1 1 0 | HAD
+ 60  2 30 | 1 1 1 1 | -
+ 60  3 20 | 1 1 1 1 | -
+ 60  5 12 | 1 1 1 1 | -
+ 62  2 31 | 0 0 1 1 | HUG  (BR)
+ 62 31  2 | 0 0 0 0 | HUG,STDQ,HAD  (BR)
+ 63  3 21 | 1 1 1 1 | -
+ 63  7  9 | 1 1 1 1 | -
+ 64  2 32 | 1 1 1 1 | -
+ 65  5 13 | 1 0 0 1 | HUG,STDQ
+ 65 13  5 | 1 0 0 1 | HUG,STDQ
+ 66  2 33 | 0 0 1 1 | HUG  (BR)
+ 66  3 22 | 0 0 0 1 | HUG,STDQ  (BR)
+ 66 11  6 | 0 0 0 1 | HUG,STDQ  (BR)
+ 68  2 34 | 1 1 1 1 | -
+ 68 17  4 | 1 1 1 1 | -
+ 69  3 23 | 0 0 1 1 | HUG  (BR)
+ 69 23  3 | 0 0 0 1 | HUG,STDQ  (BR)
+ 70  2 35 | 0 0 1 1 | HUG  (BR)
+ 70  5 14 | 0 0 0 1 | HUG,STDQ  (BR)
+ 70  7 10 | 0 0 0 1 | HUG,STDQ  (BR)
+ 72  2 36 | 1 1 1 1 | -
+ 72  3 24 | 1 1 1 1 | -
+ 74  2 37 | 1 1 1 1 | -
+ 74 37  2 | 1 1 1 0 | HAD
+ 75  3 25 | 1 1 1 1 | -
+ 75  5 15 | 1 0 0 1 | HUG,STDQ
+ 76  2 38 | 1 1 1 1 | -
+ 76 19  4 | 1 1 1 1 | -
+ 77  7 11 | 0 0 0 1 | HUG,STDQ  (BR)
+ 77 11  7 | 0 0 1 1 | HUG  (BR)
+ 78  2 39 | 0 0 1 1 | HUG  (BR)
+ 78  3 26 | 0 0 0 1 | HUG,STDQ  (BR)
+ 78 13  6 | 0 0 0 1 | HUG,STDQ  (BR)
+ 80  2 40 | 1 1 1 1 | -
+ 80  5 16 | 1 1 1 1 | -
+ 81  3 27 | 1 1 1 1 | -
+ 82  2 41 | 1 1 1 1 | -
+ 82 41  2 | 1 1 1 0 | HAD
+ 84  2 42 | 1 1 1 1 | -
+ 84  3 28 | 1 1 1 1 | -
+ 84  7 12 | 1 1 1 1 | -
+ 85  5 17 | 1 0 0 1 | HUG,STDQ
+ 85 17  5 | 1 0 0 1 | HUG,STDQ
+ 86  2 43 | 0 0 1 1 | HUG  (BR)
+ 86 43  2 | 0 0 0 0 | HUG,STDQ,HAD  (BR)
+ 87  3 29 | 1 0 0 1 | HUG,STDQ
+ 87 29  3 | 1 0 0 1 | HUG,STDQ
+ 88  2 44 | 1 1 1 1 | -
+ 88 11  8 | 1 1 1 1 | -
+ 90  2 45 | 1 1 1 1 | -
+ 90  3 30 | 1 1 1 1 | -
+ 90  5 18 | 1 1 1 1 | -
+ 91  7 13 | 1 0 0 1 | HUG,STDQ
+ 91 13  7 | 1 0 0 1 | HUG,STDQ
+ 92  2 46 | 1 1 1 1 | -
+ 92 23  4 | 1 1 1 1 | -
+ 93  3 31 | 0 0 0 1 | HUG,STDQ  (BR)
+ 93 31  3 | 0 0 1 1 | HUG  (BR)
+ 94  2 47 | 0 0 1 1 | HUG  (BR)
+ 94 47  2 | 0 0 0 0 | HUG,STDQ,HAD  (BR)
+ 95  5 19 | 1 0 1 1 | HUG
+ 95 19  5 | 1 1 1 1 | -
+ 96  2 48 | 1 1 1 1 | -
+ 96  3 32 | 1 1 1 1 | -
+ 98  2 49 | 1 1 1 1 | -
+ 98  7 14 | 1 1 1 1 | -
+ 99  3 33 | 1 0 0 1 | HUG,STDQ
+ 99 11  9 | 1 1 1 1 | -
+100  2 50 | 1 1 1 1 | -
+100  5 20 | 1 1 1 1 | -

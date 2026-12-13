@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below (attribution is required)."
+title: "Collineations of order p of projective planes of order 2p"
+type: software
+authors:
+  - family-names: "Kobayashi"
+    given-names: "Yudai"
+    alias: "yudaikobayashi"
+abstract: "If n = 2 (mod 4), n > 2, a projective plane of order n has no group of elations of order n/2 with a common centre and axis (such a group gives a Hadamard matrix of order n; this is the case n = 2 (mod 4) of a counting argument of Suetake). In particular a plane of order 2p (p an odd prime) has no elation of order p. For p = 5 (mod 8), every collineation of order p is a semi-elation (fixes exactly one flag), its centraliser is the group it generates, Sylow p-subgroups have order p and the normaliser has order dividing p(p-1)/4. For n = 26 this removes the elation of order 13 left open by Cigic (1986). Derivations and programs were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+date-released: 2026-12-14
+url: "https://github.com/yudaikobayashi/projective-planes-order-2p-collineations"
+repository-code: "https://github.com/yudaikobayashi/projective-planes-order-2p-collineations"
+license:
+  - "CC-BY-4.0"
+  - "MIT"
+keywords:
+  - "projective plane"
+  - "collineation"
+  - "elation"
+  - "Hadamard matrix"
+  - "order 26"
+preferred-citation:
+  type: generic
+  title: "Collineations of order p of projective planes of order 2p"
+  authors:
+    - family-names: "Kobayashi"
+      given-names: "Yudai"
+  year: 2026
+  url: "https://github.com/yudaikobayashi/projective-planes-order-2p-collineations"
+  notes: "Not peer reviewed"
