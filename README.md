@@ -38,6 +38,7 @@ For n ≤ 100, the cases n = 10, 26, 34, 58, 74, 82 (elation of prime order n/2)
 
 - Paper: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`).
 - Code: [`code/`](code/): `conds.py` (table for n ≤ 100 and controls), `halfgroup_posctl.py` (Hadamard matrices in PG(2, q)), `hughes_check.py` (Hughes' equation; centraliser control in PG(2, q)); expected outputs in `code/expected/`.
+- Lean 4: [`lean/`](lean/): Theorem 1.1, Corollary 1.2, Lemma 3.1 and Theorem 1.3 (the last with Hughes' theorem as a hypothesis); only the standard axioms, no `sorry`. See [`lean/README.md`](lean/README.md).
 
 ## Reproduction
 
@@ -72,7 +73,7 @@ Machine-readable: [`CITATION.cff`](CITATION.cff).
 
 ## Licence
 
-Paper and text: CC BY 4.0 (attribution required). Code: MIT. See [`LICENSE`](LICENSE) and [`code/LICENSE`](code/LICENSE).
+Paper and text: CC BY 4.0 (attribution required). Code and Lean: MIT. See [`LICENSE`](LICENSE), [`code/LICENSE`](code/LICENSE) and [`lean/LICENSE`](lean/LICENSE).
 
 ## References
 
