@@ -1,0 +1,5 @@
+q 3 groups 20 orders [2, 3, 4, 6, 8, 9, 13]
+q 4 groups 16 orders [4, 5, 6, 7, 9, 15, 16, 21]
+q 5 groups 18 orders [8, 16, 20, 24, 25, 31]
+q 7 groups 20 orders [8, 12, 16, 19, 21, 36, 42, 48, 49, 57]
+identity (I) verified in 592 (group, line) pairs

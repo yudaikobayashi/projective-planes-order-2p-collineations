@@ -1,13 +1,17 @@
-# Collineations of order p of projective planes of order 2p: no elation of order p (Hadamard matrix argument), semi-elations, and the projective plane of order 26
+# Collineations of projective planes of order 2p: no elation of order p (Hadamard matrix argument), normal Sylow p-subgroups, and the projective plane of order 26
 
-**Main theorem (Theorem 1.1).** If n ≡ 2 (mod 4) and n > 2, a projective plane of order n has no group of elations of order n/2 with a common centre and a common axis; in particular (Corollary 1.2) a projective plane of order 2p, p an odd prime, has no elation of order p.
+**Main theorem (Theorem 1.6).** Let p ≥ 5 be prime and G a collineation group of a projective plane of order 2p. If p divides |G|, then a Sylow p-subgroup S of G is normal (it is the Fitting subgroup), S ≅ Z_p or Z_p × Z_p, G fixes a flag, and |G| divides p·(p−1)′ or p²·((p−1)′)² respectively, where m′ is the largest odd divisor of m.
 
-In words: a projective plane whose order is twice an odd number has no group of elations of half that order with a common centre and axis, because such a group would produce a Hadamard matrix of the same order, and Hadamard matrices of such orders (greater than 2) do not exist; so planes of order 2p (for example the projective plane of order 26) have no elation of order p.
+**Theorem 1.7.** If moreover the multiplicative order of 2 modulo p is even (all p ≡ 5 (mod 8), and p = 17, 41, 97, 113, …), every collineation of order p is a semi-elation, |S| = p and |G| divides p·(p−1)′. For a Fermat prime p this gives G ≅ Z_p (order 34: if 17 divides |G| then G ≅ Z₁₇); for order 26: if 13 divides |G| then |G| ∈ {13, 39}.
 
-Why it matters: it is a statement of the same kind as Hughes' theorem (1957) that a plane of order n ≡ 2 (mod 4) has no collineation of order 2, and it holds for an infinite family of orders. For p ≡ 5 (mod 8) it determines how a collineation of order p can sit in the collineation group (Theorems 1.3, 1.4). For n = 26 it removes the elation of order 13, one of the types left open by Cigić (1986), and is one of the two ingredients of the proof of Cigić's conjecture on the plane of order 26 ([projective-plane-order-26-cigic-conjecture](https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture)).
+**Theorem 1.1.** If n ≡ 2 (mod 4) and n > 2, a projective plane of order n has no group of elations of order n/2 with a common centre and a common axis; in particular (Corollary 1.2) a projective plane of order 2p, p an odd prime, has no elation of order p.
 
-> **Status.** **Not peer reviewed.** All proofs are by hand (in the paper) and were re-derived and checked separately; the table and the controls were computed.
-> Theorem 1.1 is the case n ≡ 2 (mod 4) of a counting argument of Suetake (1999, 2001), who treated n ≡ 0 (mod 4); we claim no novelty for it beyond that case. We found no statement of Theorems 1.3 and 1.4 in the literature we could access.
+In words: if a plane whose order is twice a prime p has a symmetry of order p at all, its whole symmetry group is small and rigid. It fixes one point and one line through it, and its order divides p times the odd part of p − 1. Theorem 1.1 is the basic ingredient: such a plane has no elation of order p, because a group of elations of half the order would produce a Hadamard matrix of order 2p, and Hadamard matrices of order ≡ 2 (mod 4) do not exist beyond order 2.
+
+Why it matters: Theorems 1.6 and 1.7 hold for an infinite family of orders; the nearest general results we know (Ho 1985 for prime orders, Ho 1988 for orders pq with p, q odd primes) do not cover orders 2p. For n = 26, Theorem 1.1 removes the elation of order 13, one of the types left open by Cigić (1986), and is one of the two ingredients of the proof of Cigić's conjecture on the plane of order 26 ([projective-plane-order-26-cigic-conjecture](https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture)).
+
+> **Status.** **Not peer reviewed.** All proofs are by hand (in the paper) and were re-derived and checked separately; the tables, the case equations and the controls were computed.
+> Theorem 1.1 is the case n ≡ 2 (mod 4) of a counting argument of Suetake (1999, 2001), who treated n ≡ 0 (mod 4); we claim no novelty for it beyond that case. Lemma 3.2 is a special case of a theorem of Lander (1981), and the counting identity of Lemma 5.2 is a special case of Ho (1985), Proposition 2.1. We found no statement of Theorems 1.3, 1.4, 1.6, 1.7, 6.1, 7.2 or Proposition 1.9 in the literature we could access (we could not read Hughes' 1957 papers, Cigić's paper, or the books of Dembowski and of Hughes and Piper).
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction.
 
 ## Terms
@@ -16,6 +20,8 @@ Why it matters: it is a statement of the same kind as Hughes' theorem (1957) tha
 - A **collineation** is a permutation of the points that maps lines to lines.
 - An **elation** with **centre** P and **axis** L (P on L) is a collineation that fixes every point of L and every line through P.
 - A **semi-elation** (our name, not a standard term) is a collineation whose fixed structure is a single flag: it fixes exactly one point P and exactly one line L, and P is on L.
+- A collineation of order p of a plane of order 2p fixes 1, p + 1 or 2p + 1 points, all on one line (Lemma 3.1); with 1 it is a semi-elation, with 2p + 1 an elation; with p + 1 we say it is **of type p + 1**.
+- The **Fitting subgroup** F(G) is the largest nilpotent normal subgroup of G.
 
 ## Results
 
@@ -27,18 +33,44 @@ Numbers as in the paper ([`paper/main.pdf`](paper/main.pdf)).
 - **Theorem 1.3.** Let p ≡ 5 (mod 8) be prime. Every collineation of order p of a projective plane of order 2p is a semi-elation.
 - **Theorem 1.4.** Let p ≡ 5 (mod 8) be prime, G the collineation group of a projective plane of order 2p, and σ ∈ G of order p. Then C_G(σ) = ⟨σ⟩, the Sylow p-subgroups of G have order p, and |N_G(⟨σ⟩)| divides p(p−1)/4.
 - **Corollary 1.5.** For n = 26: every collineation σ of order 13 is a semi-elation, C_G(σ) = ⟨σ⟩, 13² does not divide |G|, and |N_G(⟨σ⟩)| divides 39.
+- **Theorem 1.6** (main theorem). Let p ≥ 5 be prime, G a collineation group of a plane of order 2p with p | |G|, S a Sylow p-subgroup. Then S is normal, S = F(G), S ≅ Z_p or Z_p × Z_p, and G fixes a flag. If |S| = p, then C_G(S) = S and G/S is cyclic of order dividing (p−1)′. If |S| = p², then S contains semi-elations and collineations of type p + 1, and |G| divides p²((p−1)′)².
+  *Proof idea:* G has odd order (Hughes), hence is solvable. Its Fitting subgroup can contain no prime r ≠ p, because then an elementary abelian normal r-subgroup V would be acted on fixed-point-freely by an element of order p, and Theorems 6.1 and 7.2 show that this is impossible. They count the orbits of V on the fixed line with a standard identity, Σ c²|V_Ω| = |V| + n, and use Bruck's subplane bound and the theorem of Jungnickel–Vedder on abelian planar difference sets.
+- **Theorem 1.7.** If p ≥ 5 and the order of 2 modulo p is even, every collineation of order p is a semi-elation, and if p | |G| then G = ⟨σ⟩ ⋊ T with σ a semi-elation and T cyclic of order dividing (p−1)′, acting faithfully. (Contains Theorem 1.3 and strengthens Theorem 1.4: N_G(⟨σ⟩) = G.)
+- **Corollary 1.8.** Fermat primes p ≥ 5: if p | |G| then G ≅ Z_p. Order 26: if 13 | |G| then |G| ∈ {13, 39}.
+- **Proposition 1.9.** In Theorem 1.7 with T ≠ 1, all non-trivial elements of T fix the same subplane of order 2 (a Fano plane) through the fixed point and line of σ, and T is semi-regular off it.
+- **Lemma 3.2** (Lander 1981, special case; proof included). If n is divisible by an odd power of 2 and q is an odd prime with the order of 2 modulo q even, a collineation of order q fixes an odd number of points.
+- **Theorems 6.1 and 7.2.** Let p ≥ 5, σ a collineation of order p of a plane of order 2p (a semi-elation or of type p + 1), r ≠ 2, p a prime, and V an elementary abelian r-group normalised by σ with C_V(σ) = 1. Then V = 1.
 
-Only p ≡ 1 (mod 4) matters (otherwise no plane of order 2p exists, by Bruck–Ryser). For p ≡ 1 (mod 8) (n = 34, 82, …) the type of collineation of order p with p + 1 fixed points is not excluded, and the method gives only that |C_G(σ)| divides p² for a semi-elation σ.
+**Relation to the first version (2026-12-14).** Theorems 1.3 and 1.4 treated only p ≡ 5 (mod 8) and only C_G(σ) and N_G(⟨σ⟩). They are superseded by Theorems 1.6 and 1.7 but kept, with their proofs, as they are and as formalised in Lean. In the PDF of the first version the definition took the number 1.3, so Theorems 1.3, 1.4 and Corollary 1.5 appeared there as 1.4, 1.5, 1.6; the numbers above (and in the Lean files) are the intended ones and are now also the numbers in the PDF.
 
-**Dependencies.** Two results of Hughes (1957) are used: (H1) for n ≡ 2 (mod 4), n > 2, the collineation group has odd order; (H2) Hughes' equation for a collineation of prime order (Theorem 2.5 of the Transactions paper), used to exclude the type with p + 1 fixed points for p ≡ 5 (mod 8). In Theorem 1.4, excluding elations of order 2 in the kernel of the centraliser on the axis relies on (H1); we know no other argument for that step. We could not read Hughes' originals; their statements were taken from secondary accounts, and the arithmetic of (H2) was redone. Also used: Bruck–Ryser (1949) and Bruck's bound m² ≤ n on proper subplanes (1955).
+**Table** (Section 9; when p = n/2 divides the order of Aut Π):
+
+| n | p | order of 2 mod p | order of Aut Π divides |
+|---|---|---|---|
+| 26 | 13 | 12 | 13·3 |
+| 34 | 17 | 8 | 17 (G ≅ Z₁₇) |
+| 58 | 29 | 28 | 29·7 |
+| 74 | 37 | 36 | 37·9 |
+| 82 | 41 | 20 | 41·5 |
+| 106 | 53 | 52 | 53·13 |
+| 122 | 61 | 60 | 61·15 |
+| 146 | 73 | 9 | 73·9 or 73²·9² |
+| 178 | 89 | 11 | 89·11 or 89²·11² |
+| 194 | 97 | 48 | 97·3 |
+
+(n = 10: no plane exists.) For 202 ≤ n = 2p ≤ 394 (n = 202, 218, 226, 274, 298, 314, 346, 362, 386, 394) the order of 2 is always even and |Aut Π| divides p·(p−1)′.
+
+**Open.** S ≅ Z_p × Z_p and S generated by a collineation of type p + 1 are not excluded when the order of 2 modulo p is odd (p = 73, 89, …); the complement T is not excluded in general (for n = 26, |T| ∈ {1, 3}); nothing is said when p does not divide |G|, or for orders n ≡ 2 (mod 4) that are not twice a prime (18, 50, 90, 98, …) beyond Lemma 3.2.
+
+**Dependencies.** Hughes (1957): (H1) for n ≡ 2 (mod 4), n > 2, the collineation group has odd order; (H2) Hughes' equation for a collineation of prime order (Theorem 2.5 of the Transactions paper), used only in the first proof of Theorem 1.3. Theorems 1.4, 1.6, 1.7 and Proposition 1.9 use (H1) (for a group assumed to be of odd order it is not needed), and Theorems 1.6 and 1.7 also use the Feit–Thompson theorem. We could not read Hughes' originals; their statements were taken from secondary accounts, the arithmetic of (H2) was redone, and we could not confirm where exactly (H1) is stated. Also used: Bruck–Ryser (1949), Bruck's bound on proper subplanes (1955), and Jungnickel–Vedder (1984) or Wilbrink (1985) on abelian planar difference sets.
 
 For n ≤ 100, the cases n = 10, 26, 34, 58, 74, 82 (elation of prime order n/2) pass the Bruck–Ryser condition and Hughes' rational conditions and are excluded only by Theorem 1.1.
 
 ## Contents
 
 - Paper: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`).
-- Code: [`code/`](code/): `conds.py` (table for n ≤ 100 and controls), `halfgroup_posctl.py` (Hadamard matrices in PG(2, q)), `hughes_check.py` (Hughes' equation; centraliser control in PG(2, q)); expected outputs in `code/expected/`.
-- Lean 4: [`lean/`](lean/): Theorem 1.1, Corollary 1.2, Lemma 3.1, Theorem 1.3, Theorem 1.4 and Corollary 1.5 (the last three with Hughes' theorems as hypotheses); only the standard axioms, no `sorry`. See [`lean/README.md`](lean/README.md).
+- Code: [`code/`](code/): `conds.py` (table for n ≤ 100 and controls), `halfgroup_posctl.py` (Hadamard matrices in PG(2, q)), `hughes_check.py` (Hughes' equation; centraliser control in PG(2, q)), `table_2p.py` (table of the collineation group bounds), and checks for Sections 5–8 (`identity_check.py`, `flag_controls.py`, `antiflag_control.py`, `case_arithmetic.py`, `case_arithmetic_t.py`); see [`code/README.md`](code/README.md). Expected outputs in `code/expected/`.
+- Lean 4: [`lean/`](lean/): Theorem 1.1, Corollary 1.2, Lemma 3.1, Theorem 1.3, Theorem 1.4 and Corollary 1.5 (the last three with Hughes' theorems as hypotheses); only the standard axioms, no `sorry`. The results added in the second version (Lemma 3.2 and Sections 5–8) are not formalised. See [`lean/README.md`](lean/README.md).
 
 ## Reproduction
 
@@ -48,9 +80,15 @@ mkdir -p out
 python conds.py            > out/conds.out             # about 5 min (one core)
 python halfgroup_posctl.py > out/halfgroup_posctl.log  # seconds
 python -I hughes_check.py  > out/hughes_check.log      # about 30 s; needs sympy, numpy
+python table_2p.py         > out/table_2p.out          # needs sympy
+python identity_check.py   > out/identity_check.out
+python flag_controls.py    > out/flag_controls.out
+python antiflag_control.py > out/antiflag_control.out
+python case_arithmetic.py  > out/case_arithmetic.out   # about 3 min; needs sympy
+python case_arithmetic_t.py > out/case_arithmetic_t.out # needs sympy
 ```
 
-or `bash code/run.sh`; compare with `code/expected/`. All three outputs were reproduced identically on 2026-12-14. Paper: `make -C paper` (latexmk, about 10 s).
+or `bash code/run.sh`; compare with `code/expected/`. The first three outputs were reproduced identically on 2026-12-14, the others were produced on 2026-12-22. Paper: `make -C paper` (latexmk, about 10 s).
 
 ## Related repositories
 
@@ -77,9 +115,15 @@ Paper and text: CC BY 4.0 (attribution required). Code and Lean: MIT. See [`LICE
 
 ## References
 
+- R. H. Bruck, Difference sets in a finite group, *Trans. Amer. Math. Soc.* 78 (1955), 464–481.
+- R. H. Bruck and H. J. Ryser, The nonexistence of certain finite projective planes, *Canad. J. Math.* 1 (1949), 88–93.
+- V. Cigić, A study of the full collineation group of the projective plane of order 26, *Publ. Inst. Math. (Beograd) (N.S.)* 40(54) (1986), 153–159.
+- W. Feit and J. G. Thompson, Solvability of groups of odd order, *Pacific J. Math.* 13 (1963), 775–1029.
+- C. Y. Ho, Finite projective planes that admit a strongly irreducible collineation group, *Canad. J. Math.* 37 (1985), 579–611.
+- C. Y. Ho, Projective planes of order 15 and other odd composite orders, *Geom. Dedicata* 27 (1988), 49–64.
 - D. R. Hughes, Generalized incidence matrices over group algebras, *Illinois J. Math.* 1 (1957), 545–551.
 - D. R. Hughes, Collineations and generalized incidence matrices, *Trans. Amer. Math. Soc.* 86 (1957), 284–296.
+- D. Jungnickel and K. Vedder, On the geometry of planar difference sets, *European J. Combin.* 5 (1984), 143–148.
+- E. S. Lander, Symmetric designs and self-dual codes, *J. London Math. Soc. (2)* 24 (1981), 193–204.
 - C. Suetake, Projective planes and Hadamard designs, *RIMS Kôkyûroku* 1109 (1999), 90–100; *J. Combin. Theory Ser. A* 93 (2001), 93–111.
-- V. Cigić, A study of the full collineation group of the projective plane of order 26, *Publ. Inst. Math. (Beograd) (N.S.)* 40(54) (1986), 153–159.
-- R. H. Bruck and H. J. Ryser, The nonexistence of certain finite projective planes, *Canad. J. Math.* 1 (1949), 88–93.
-- R. H. Bruck, Difference sets in a finite group, *Trans. Amer. Math. Soc.* 78 (1955), 464–481.
+- H. A. Wilbrink, A note on planar difference sets, *J. Combin. Theory Ser. A* 38 (1985), 94–95.

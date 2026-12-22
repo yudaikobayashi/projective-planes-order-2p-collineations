@@ -3,17 +3,21 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Collineations of order p of projective planes of order 2p},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes},pdfkeywords={projective plane, planes of order 2p, elation, semi-elation, Hadamard matrix, collineation, projective plane of order 26, Suetake, Hughes}}
+\hypersetup{pdftitle={Collineations of order p of projective planes of order 2p},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes},pdfkeywords={projective plane, planes of order 2p, collineation group, Sylow subgroup, elation, semi-elation, Hadamard matrix, Frobenius group, projective plane of order 26, Suetake, Hughes, Lander}}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{definition}{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\repourl}{https://github.com/yudaikobayashi/projective-planes-order-2p-collineations}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\odd}[1]{(#1)_{2'}}
 
 \title{Collineations of order $p$ of projective planes of order $2p$}
 \author{Yudai Kobayashi}
@@ -23,10 +27,13 @@
 \maketitle
 
 \begin{abstract}
-Let $p$ be an odd prime. We show that a projective plane of order $2p$ has no elation of order $p$; more generally, a projective plane of order $n\equiv2\pmod4$, $n>2$, has no group of elations of order $n/2$ with a common centre and a common axis, since such a group gives a Hadamard matrix of order $n$. This is the case $n\equiv2\pmod4$ of a counting argument of Suetake for $n\equiv0\pmod4$. If moreover $p\equiv5\pmod8$, every collineation $\sigma$ of order $p$ fixes exactly one point and one line, its centraliser in the collineation group $G$ is $\langle\sigma\rangle$, the Sylow $p$-subgroups of $G$ have order $p$, and $|N_G(\langle\sigma\rangle)|$ divides $p(p-1)/4$. For $n=26$ this removes the elation of order $13$, one of the types left open by Cigi\'c (1986).
+Let $p$ be an odd prime. We show that a projective plane of order $2p$ has no elation of order $p$; more generally, a projective plane of order $n\equiv2\pmod4$, $n>2$, has no group of elations of order $n/2$ with a common centre and a common axis, since such a group gives a Hadamard matrix of order $n$. This is the case $n\equiv2\pmod4$ of a counting argument of Suetake for $n\equiv0\pmod4$.
+Our main result is about the whole collineation group. Let $p\ge5$, let $G$ be a collineation group of a projective plane of order $2p$, and suppose $p$ divides $|G|$. Then a Sylow $p$-subgroup $S$ of $G$ is normal and is the Fitting subgroup of $G$, $S\cong\Z_p$ or $\Z_p\times\Z_p$, $G$ fixes a flag, and $|G|$ divides $p\,(p-1)_{2'}$ or $p^2(p-1)_{2'}^2$ respectively, where $m_{2'}$ is the odd part of $m$. If the multiplicative order of $2$ modulo $p$ is even (for instance $p\equiv5\pmod 8$, or $p=17,41$), every collineation of order $p$ fixes exactly one point and one line, $|S|=p$, and $|G|$ divides $p\,(p-1)_{2'}$; for a Fermat prime $p$ this gives $G\cong\Z_p$, and for order $26$ it gives $|G|\in\{13,39\}$ whenever $13$ divides $|G|$. The new step is that a collineation of order $p$ of a plane of order $2p$ cannot normalise a non-trivial elementary abelian $r$-group ($r\ne2,p$) on which it acts fixed-point-freely. The results depend on Hughes' theorem that the collineation group has odd order and on the Feit--Thompson theorem.
 \end{abstract}
 
 \noindent\textbf{How to cite.} Y.~Kobayashi, \emph{Collineations of order $p$ of projective planes of order $2p$}, 2026, \url{\repourl} (not peer reviewed).
+
+\noindent\textbf{Versions.} The first version (14 December 2026) contained Sections~\ref{s:proof}--\ref{s:cent} and the first table of Section~\ref{s:table}, with Theorems~\ref{t:elgroup}--\ref{t:cent} and Corollary~\ref{c:26} numbered as here. (In the PDF of that version the unnumbered definition took the number 1.3, so these results appeared there as Theorems 1.4, 1.5 and Corollary 1.6; the numbering used in the repository README and the Lean files is the one used here.) This version adds Lemma~\ref{l:lander} and Sections~\ref{s:tools}--\ref{s:main}; Theorems~\ref{t:main} and~\ref{t:even} supersede Theorems~\ref{t:fixed} and~\ref{t:cent}, which are kept with their original proofs.
 
 \section{Introduction and results}\label{s:intro}
 
@@ -45,9 +52,9 @@ An elation of order $p$ generates a group of elations of order $p=n/2$ with a co
 
 Theorem~\ref{t:elgroup} is of the same kind as Hughes' result~\cite{HugI,HugT} that a plane of order $n\equiv2\pmod4$, $n>2$, has no collineation of order $2$ (equivalently, since $n$ is not a square, no elation of order $2$), so that its collineation group has odd order. The proof (Section~\ref{s:proof}) is the counting of Suetake~\cite{Sue,Sue2}, who treated $n\equiv0\pmod4$; see the end of this section.
 
-The second part concerns all collineations of order $p$ in a plane of order $2p$. By the Bruck--Ryser theorem~\cite{BR} a plane of order $2p\equiv2\pmod4$ can exist only if $2p$ is a sum of two squares, i.e.\ $p\equiv1\pmod4$; so only $p\equiv1\pmod4$ matters ($n=10,26,34,58,74,82,\dots$).
+The second part concerns collineations of order $p$ in a plane of order $2p$. By the Bruck--Ryser theorem~\cite{BR} a plane of order $2p\equiv2\pmod4$ can exist only if $2p$ is a sum of two squares, i.e.\ $p\equiv1\pmod4$; so only $p\equiv1\pmod4$ matters ($n=10,26,34,58,74,82,\dots$).
 
-\begin{definition}\label{d:semi}
+\begin{definition}
 A collineation is a \emph{semi-elation} if its fixed structure is a single flag: it fixes exactly one point $P$ and exactly one line $L$, and $P\in L$. (We use this name for brevity; it is not a standard term.)
 \end{definition}
 
@@ -65,13 +72,54 @@ In a projective plane of order $26$, every collineation $\sigma$ of order $13$ i
 
 The elation of order $13$ and the semi-elation of order $13$ are among the types of collineations of prime order left open by Cigi\'c~\cite[Corollary, p.~158]{Cig}; Corollary~\ref{c:26} removes the first and restricts the second. Its use for the collineation group of a plane of order $26$ is in \url{https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture}.
 
-For $p\equiv1\pmod8$ ($n=34,82,\dots$) the type with $p+1$ fixed points is not excluded (Section~\ref{s:fixed}), and the argument gives only $|C_G(\sigma)|\mid p^2$ for a semi-elation $\sigma$ (Remark~\ref{r:p1}).
+\subsection*{The collineation group when $p$ divides its order}
 
-\emph{Relation to Suetake's work.} Suetake~\cite{Sue,Sue2} studies a projective plane of even order $n$ with an elation group of order $n/2$ with a common centre and axis, and shows for $n\equiv0\pmod4$ that it yields a Hadamard design with parameters $(n-1,n/2-1,n/4-1)$ (\cite[Hypothesis~2.1, Lemma~2.5, Theorem~2.7]{Sue}). The case $n\equiv2\pmod4$ is not stated there. Theorem~\ref{t:elgroup} is the case $n\equiv2\pmod4$ of his counting, written so that it gives a Hadamard matrix of order $n$ directly; for $n\equiv2\pmod4$ the two equations in the proof of \cite[Lemma~2.5]{Sue} give a non-integral value, which is the same obstruction. We found no statement of Theorem~\ref{t:elgroup} for $n\equiv2\pmod4$ in the literature we could access, but we make no claim that it is new. We found no statement of Theorems~\ref{t:fixed} and~\ref{t:cent} either; their proofs combine Corollary~\ref{c:2p}, Hughes' conditions and elementary facts on perspectivities.
+By Lemma~\ref{l:flag} below, a collineation of order $p$ of a plane of order $2p$ fixes $1$, $p+1$ or $2p+1$ points, all on one line; the last case is an elation, which Corollary~\ref{c:2p} excludes. We say that a collineation of order $p$ with $p+1$ fixed points is \emph{of type $p+1$}. For a number $m$ we write $m_{2'}$ for its largest odd divisor, and $F(G)$ for the Fitting subgroup of a finite group $G$ (its largest nilpotent normal subgroup).
 
-\emph{Dependencies.} Besides elementary facts, we use two results of Hughes~\cite{HugI,HugT}: (H1) for $n\equiv2\pmod4$, $n>2$, the collineation group has odd order; (H2) the necessary condition \cite[Theorem~2.5]{HugT} for a collineation of prime order, as an equation $x^2=ny^2+(-1)^{(p-1)/2}pz^2$ (used in Section~\ref{s:fixed}). (H1) is used in Theorem~\ref{t:cent}: to exclude elations of order $2$ in the kernel (step~2 of the proof, where we know no other argument), to see that the centraliser keeps the two $\sigma$-orbits on $L\setminus\{P\}$ (step~1, where it can be avoided, Remark~\ref{r:noH}), and for the odd part of $p-1$ in the bound on the normaliser. We could not read the originals of Hughes' papers; the statements (H1), (H2) were taken from secondary accounts and the arithmetic of (H2) was redone by us. We also use the Bruck--Ryser theorem~\cite{BR} and Bruck's bound on subplanes~\cite{Bru}.
+\begin{theorem}\label{t:main}
+Let $p\ge5$ be a prime, $\Pi$ a projective plane of order $2p$ and $G$ a collineation group of $\Pi$ whose order is divisible by $p$. Let $S$ be a Sylow $p$-subgroup of $G$.
+\begin{enumerate}
+\item[(a)] $S$ is normal in $G$, $S=F(G)$, and $S\cong\Z_p$ or $S\cong\Z_p\times\Z_p$.
+\item[(b)] $G$ fixes a flag $(P,L)$: if $|S|=p$, the flag of a generator of $S$ (Section~\ref{s:fixed}); if $|S|=p^2$, the unique fixed point and the unique fixed line of $S$.
+\item[(c)] If $|S|=p$, then $C_G(S)=S$ and $G/S$ is cyclic of order dividing $\odd{p-1}$; so $|G|$ divides $p\,\odd{p-1}$.
+\item[(d)] If $|S|=p^2$, then $C_G(S)=S$, $S$ contains both semi-elations and collineations of type $p+1$, and $|G|$ divides $p^2\,\odd{p-1}^2$.
+\end{enumerate}
+\end{theorem}
 
-\emph{Status.} All proofs are by hand; they were re-derived and checked separately. The table in Section~\ref{s:table} and the controls were computed. Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. We could not check the books of Dembowski and of Hughes and Piper.
+\begin{theorem}\label{t:even}
+Let $p\ge5$ be a prime such that the multiplicative order of $2$ modulo $p$ is even, and let $\Pi$ be a projective plane of order $2p$. Then every collineation of order $p$ of $\Pi$ is a semi-elation. If $G$ is a collineation group of $\Pi$ with $p\mid|G|$, then $G$ has a normal subgroup $S=\langle\sigma\rangle$ of order $p$ generated by a semi-elation, $G=S\rtimes T$ with $T$ cyclic of order $t\mid\odd{p-1}$ acting faithfully on $S$, $|G|=pt$, and $G$ fixes the unique fixed point and the unique fixed line of $\sigma$.
+\end{theorem}
+
+The order of $2$ modulo $p$ is even for every $p\equiv5\pmod8$ (then $2$ is a non-square modulo $p$, so its order does not divide $(p-1)/2$ and has the same $2$-part as $p-1$) and for the primes $p\equiv1\pmod8$ in $17,41,97,113,137,193,241,257,281,\dots$; it is odd for $p=73,89,233,\dots$. So Theorem~\ref{t:even} contains Theorem~\ref{t:fixed}, and it strengthens Theorem~\ref{t:cent}: the normaliser $N_G(\langle\sigma\rangle)$ is all of $G$, so the bound $p(p-1)/4=p\,\odd{p-1}$ of Theorem~\ref{t:cent} is a bound for $|G|$. Theorem~\ref{t:main} needs no condition on $p$ besides $p\ge5$.
+
+\begin{corollary}\label{c:groups}
+Let $\Pi$ be a projective plane of order $2p$ and $G$ its full collineation group.
+\begin{enumerate}
+\item[(a)] If $p\ge5$ is a Fermat prime ($p=5,17,257,65537$; for $p=5$ no plane exists~\cite{Lam}) and $p\mid|G|$, then $G\cong\Z_p$. In particular, for order $34$: if $17\mid|G|$ then $G\cong\Z_{17}$.
+\item[(b)] For order $26$: if $13\mid|G|$, then $|G|\in\{13,39\}$, the Sylow $13$-subgroup is normal and generated by a semi-elation, and $G$ fixes a flag.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For a Fermat prime $p=2^{2^k}+1\ge5$ we have $2^{2^k}\equiv-1$, so the order of $2$ is $2^{k+1}$, even, and $\odd{p-1}=1$. For $p=13$ the order of $2$ is $12$ and $\odd{12}=3$. Apply Theorem~\ref{t:even}.
+\end{proof}
+
+The complement $T$ in Theorem~\ref{t:even} is not excluded in general; it has the following rigid fixed structure.
+
+\begin{proposition}\label{p:fano}
+Let $p\ge5$, let $G$ be a collineation group of a projective plane of order $2p$ with $p\mid|G|$, and suppose $|S|=p$ and $S=\langle\sigma\rangle$ with $\sigma$ a semi-elation (by Theorem~\ref{t:even} this is always the case if the order of $2$ modulo $p$ is even). Let $G=S\rtimes T$ and $T\ne1$. Then all non-trivial elements of $T$ have the same fixed structure, a subplane $F$ of order $2$ (a Fano plane) containing the fixed point $P$ and the fixed line $L$ of $\sigma$, and $T$ acts semi-regularly on the points and on the lines not in $F$.
+\end{proposition}
+
+\emph{Relation to the first version.} Theorems~\ref{t:fixed} and~\ref{t:cent} treated only $p\equiv5\pmod 8$ and only $C_G(\sigma)$ and $N_G(\langle\sigma\rangle)$. Theorem~\ref{t:even} gives the same conclusions under the weaker hypothesis on the order of $2$ and, in addition, that $\langle\sigma\rangle$ is normal in the whole group; Theorem~\ref{t:main} needs no hypothesis on $p$. Theorems~\ref{t:fixed}, \ref{t:cent} and Corollary~\ref{c:26} remain correct as stated and are kept, with their original proofs, because the Lean formalisation in the repository refers to them; the proof of Theorem~\ref{t:fixed} via Hughes' equation is now also covered by Lemma~\ref{l:lander}, which does not use Hughes' equation. For $n=26$, Corollary~\ref{c:groups}(b) replaces the bound $|N_G(\langle\sigma\rangle)|\mid39$ of Corollary~\ref{c:26} by $|G|\mid39$.
+
+\emph{What is left open.} For $p$ with the order of $2$ odd ($p=73,89,\dots$), $S\cong\Z_p\times\Z_p$ is not excluded, nor is $S=\langle\tau\rangle$ with $\tau$ of type $p+1$. In no case do we exclude the complement $T$ of Theorem~\ref{t:even} in general (for $n=26$, $|T|\in\{1,3\}$), nor the collineations of order $p$ themselves. Theorem~\ref{t:main} says nothing when $p\nmid|G|$, and nothing for orders $n\equiv2\pmod4$ that are not twice a prime ($18,50,90,98,\dots$), except Lemma~\ref{l:lander}.
+
+\emph{Relation to Suetake's work.} Suetake~\cite{Sue,Sue2} studies a projective plane of even order $n$ with an elation group of order $n/2$ with a common centre and axis, and shows for $n\equiv0\pmod4$ that it yields a Hadamard design with parameters $(n-1,n/2-1,n/4-1)$ (\cite[Hypothesis~2.1, Lemma~2.5, Theorem~2.7]{Sue}). The case $n\equiv2\pmod4$ is not stated there. Theorem~\ref{t:elgroup} is the case $n\equiv2\pmod4$ of his counting, written so that it gives a Hadamard matrix of order $n$ directly; for $n\equiv2\pmod4$ the two equations in the proof of \cite[Lemma~2.5]{Sue} give a non-integral value, which is the same obstruction. We found no statement of Theorem~\ref{t:elgroup} for $n\equiv2\pmod4$ in the literature we could access, but we make no claim that it is new.
+
+\emph{Other literature.} Lemma~\ref{l:lander} is a special case of a theorem of Lander~\cite{Lan} (which strengthens a result of Hughes); we include a proof. The counting identity of Lemma~\ref{l:ho} is a special case of \cite[Proposition~2.1]{Ho85} (ultimately of Dembowski's tactical decompositions). The closest general results of the same shape that we found are for other orders: for planes of prime order, Ho~\cite[Theorem~3.3]{Ho85} shows that an element of order $p$ is an elation or fixes exactly one flag; for $n=pq$ with $p<q$ odd primes, Ho~\cite{Ho88} bounds the Sylow subgroups (the prime $2$ is not covered). For $n=26$, Cigi\'c~\cite{Cig} shows (according to the review Zbl~0615.51003; we could not read the paper) that the full collineation group is a $\{3,5,13,23\}$-group. For $n=10$ the collineation group is trivial~\cite{Whi,AHT,JT}, and the plane does not exist~\cite{Lam}. We found no statement of Theorems~\ref{t:fixed}--\ref{t:even}, Theorems~\ref{t:B} and~\ref{t:BT} or Proposition~\ref{p:fano} in the literature we could access (zbMATH, publishers' pages, and the papers cited here), but we could not read Hughes' two papers, Cigi\'c's paper, or the books of Dembowski and of Hughes and Piper, so our confidence that they are new is moderate.
+
+\emph{Dependencies.} Besides elementary facts, we use two results of Hughes~\cite{HugI,HugT}: (H1) for $n\equiv2\pmod4$, $n>2$, the collineation group has odd order; (H2) the necessary condition \cite[Theorem~2.5]{HugT} for a collineation of prime order, as an equation $x^2=ny^2+(-1)^{(p-1)/2}pz^2$ (used only in the proof of Theorem~\ref{t:fixed} in Section~\ref{s:fixed}). We could not read the originals of Hughes' papers; the statements (H1), (H2) were taken from secondary accounts, and the arithmetic of (H2) was redone by us. In particular we have not been able to check in which of the two papers, and in which numbered statement, (H1) appears. (H1) is used in Theorem~\ref{t:cent} (Section~\ref{s:cent}) and throughout Sections~\ref{s:Bthm}--\ref{s:main}: there it gives that $G$ has odd order, hence (Feit--Thompson~\cite{FT}) is solvable, and that the primes $r$ that occur are odd. For a collineation group $G$ that is assumed to have odd order, (H1) is not needed in Theorems~\ref{t:main}, \ref{t:even} and Proposition~\ref{p:fano}. We also use the Bruck--Ryser theorem~\cite{BR}, Bruck's bound on subplanes~\cite{Bru}: \emph{a proper subplane of order $m$ of a plane of order $n$ has $m^2=n$ or $m^2+m\le n$}, and the theorem of Jungnickel and Vedder~\cite{JV} (or Wilbrink~\cite{Wil}) that an abelian planar difference set of even order $n$ has $n=2$, $n=4$ or $8\mid n$. Theorems~\ref{t:main}, \ref{t:even} and Proposition~\ref{p:fano} do not use (H2).
+
+\emph{Status.} All proofs are by hand; they were re-derived and checked separately, and the case equations, the counting identities and the controls described in Section~\ref{s:table} were checked by computer. Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction.
 
 \section{Proof of Theorem~\ref{t:elgroup}}\label{s:proof}
 
@@ -104,6 +152,8 @@ If the fixed points contain a quadrangle (four points, no three collinear), the 
 Let $L$ be a fixed line containing all fixed points (the line through two of them, or, if there is only one, any fixed line, which contains a fixed point). Dually let $P$ be a fixed point on all fixed lines. Then $P\in L$, and $k=a(L)\equiv1\pmod p$ with $1\le k\le 2p+1$.
 \end{proof}
 
+If $k=p+1$, the line $L$ (through two fixed points) and the point $P$ (on two fixed lines, by the dual statement) are unique; if $k=1$, they are the unique fixed point and line. We call $(P,L)$ the \emph{flag of $\sigma$} in these two cases. For $k=p+1$ the fixed points are $P$ and $p$ further points of $L$, the other $p$ points of $L$ form one $\sigma$-orbit, and dually the fixed lines are $L$ and $p$ further lines through $P$; so the type $p+1$ is self-dual.
+
 \begin{proof}[Proof of Theorem~\ref{t:fixed}]
 Let $\sigma$ have order $p$; we exclude $k=2p+1$ and $k=p+1$ in Lemma~\ref{l:flag}. (By Bruck--Ryser, $p\equiv1\pmod4$.)
 
@@ -116,7 +166,28 @@ x^2=2p\,y^2+p\,z^2 \qquad(p\equiv1\pmod 4).
 A non-trivial rational solution exists iff the Hilbert symbols $(2p,p)_\ell$ are $1$ for all places $\ell$. For $\ell=\infty$ and for odd $\ell\ne p$ they are $1$ (positive numbers; units). For $\ell=p$, $(2p,p)_p=(2,p)_p\,(p,p)_p=\bigl(\tfrac2p\bigr)\bigl(\tfrac{-1}p\bigr)=\bigl(\tfrac2p\bigr)$, and by the product formula $(2p,p)_2=\bigl(\tfrac2p\bigr)$ as well. So the equation is solvable iff $\bigl(\tfrac2p\bigr)=1$, i.e.\ $p\equiv\pm1\pmod8$. For $p\equiv5\pmod8$ it has no solution and $k=p+1$ is excluded. Hence $k=1$: the only fixed point is $P$ and, dually, the only fixed line is $L$.
 \end{proof}
 
-Since only $p\equiv1\pmod4$ occurs, the type $k=p+1$ remains possible exactly for $p\equiv1\pmod8$. The program \texttt{code/hughes\_check.py} confirms the prediction by a search for small solutions: none for $p=5,13,29,37,53,61$, and solutions for $p=17,41,73,89,97$ (e.g.\ $17^2=34\cdot2^2+17\cdot3^2$).
+Since only $p\equiv1\pmod4$ occurs, Hughes' rational condition leaves the type $k=p+1$ possible exactly for $p\equiv1\pmod8$. The program \texttt{code/hughes\_check.py} confirms the prediction by a search for small solutions: none for $p=5,13,29,37,53,61$, and solutions for $p=17,41,73,89,97$ (e.g.\ $17^2=34\cdot2^2+17\cdot3^2$). The following integral condition, a special case of a theorem of Lander, excludes more: it also removes $k=p+1$ for $p=17,41,97,\dots$.
+
+\begin{lemma}[Lander~\cite{Lan}]\label{l:lander}
+Let $\Pi$ be a projective plane of order $n$ such that the exact power of $2$ dividing $n$ has odd exponent (for example $n\equiv2\pmod4$), and let $q$ be an odd prime such that the multiplicative order of $2$ modulo $q$ is even. Then every collineation of order $q$ of $\Pi$ fixes an odd number of points.
+\end{lemma}
+
+Lander's theorem~\cite{Lan} is stated for symmetric designs: if some prime dividing the square-free part of $k-\lambda$ has even order modulo $q$, an automorphism of odd prime order $q$ fixes an odd number of points. We give the proof in the case we need.
+
+\begin{proof}
+Let $v=n^2+n+1$, let $\tau$ have order $q$, and let $f$ be the number of its fixed points. A collineation fixes as many lines as points (e.g.\ because the permutation characters on points and on lines coincide, the incidence matrix being invertible and intertwining the two permutation representations), so $\tau$ has $m=(v-f)/q$ orbits of length $q$ on points and as many on lines. Let $N$ be the incidence matrix (rows indexed by points, columns by lines), so $NN^{\mathsf T}=nI+J$, and let $A,B$ be the permutation matrices of $\tau$ on points and on lines, so $AN=NB$. Fix a primitive $q$-th root of unity $\zeta$ and let $K=\mathbb Q(\zeta)$. For each point orbit choose a representative $x_i$ and put $e_i=\sum_{j=0}^{q-1}\zeta^{-j}\mathbf 1_{\tau^jx_i}$; these $m$ vectors form an orthogonal basis of the $\zeta$-eigenspace of $A$ (fixed points contribute only to the eigenvalue $1$), each of norm $q$. Define $f_i$ in the same way for the line orbits. Since $N$ intertwines, it maps the $\zeta$-eigenspace on lines to that on points, and $N^{\mathsf T}$ maps back; with respect to the bases $(f_i)$, $(e_i)$ the matrix $M$ of $N$ has entries in $\Z[\zeta]$, and that of $N^{\mathsf T}$ is the conjugate transpose $M^*$ (the bases have the same norm $q$ and $N$ is real). The vectors $e_i$ have coordinate sum $0$, so $J$ vanishes on them, and $MM^*=nI_m$. Hence $\delta=\det M\in\Z[\zeta]$ satisfies $\delta\bar\delta=n^m$.
+
+Suppose $m$ is odd and put $x=\delta/n^{(m-1)/2}\in K$; then $x\bar x=n$. Let $K^+$ be the real subfield. Since $q$ is odd, $2$ is unramified in $K$, and its decomposition group in $\mathrm{Gal}(K/\mathbb Q)\cong(\Z/q)^\times$ is generated by $2$. Complex conjugation corresponds to $-1$, and $-1\in\langle2\rangle$ because the cyclic group $(\Z/q)^\times$ has a unique element of order $2$ and $\langle 2\rangle$ has even order. So complex conjugation fixes every prime $\mathfrak Q$ of $K$ over $2$, and $v_{\mathfrak Q}(\bar x)=v_{\mathfrak Q}(x)$. Then $v_{\mathfrak Q}(n)=v_{\mathfrak Q}(x\bar x)=2v_{\mathfrak Q}(x)$ is even, while $v_{\mathfrak Q}(n)=v_2(n)$ (no ramification) is odd. This contradiction shows that $m$ is even. Then $f=v-qm\equiv v\equiv1\pmod 2$.
+\end{proof}
+
+\begin{corollary}\label{c:even}
+Let $p$ be an odd prime such that the order of $2$ modulo $p$ is even. Every collineation of order $p$ of a projective plane of order $2p$ is a semi-elation.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{l:flag} and Corollary~\ref{c:2p} the number of fixed points is $1$ or $p+1$; Lemma~\ref{l:lander} (with $q=p$, $n=2p$) excludes the even number $p+1$. With $k=1$ the only fixed point is $P$ and dually the only fixed line is $L$.
+\end{proof}
+
+This gives a second proof of Theorem~\ref{t:fixed}, without Hughes' equation (H2).
 
 \section{The centraliser: proof of Theorem~\ref{t:cent}}\label{s:cent}
 
@@ -126,31 +197,240 @@ Let $p\equiv5\pmod8$, $n=2p$. By Theorem~\ref{t:fixed}, $\sigma$ fixes exactly o
 
 \emph{Step 2.} The kernel $K$ of the action of $C$ on $L$ is trivial. An element of $K$ fixes $L$ pointwise, so it is a perspectivity with axis $L$. Let $\tau\in K$ have prime order $r$, with centre $Z$. Since $\sigma\tau\sigma^{-1}=\tau$ has centre $\sigma(Z)$, $\sigma$ fixes $Z$. If $\tau$ is a homology, $Z\notin L$, but $\sigma$ fixes no point off $L$. So $\tau$ is an elation with centre $Z=P$; its order divides $n=2p$, so $r\in\{2,p\}$. The case $r=p$ is excluded by Corollary~\ref{c:2p}; the case $r=2$ is excluded by (H1). This step depends on Hughes' result for $r=2$.
 
-\emph{Step 3.} $C$ embeds into $\mathbb Z_p\times\mathbb Z_p$. On $O_i$, $\sigma$ acts as a regular cyclic group of order $p$, whose centraliser in $\mathrm{Sym}(O_i)$ is the group itself. So the restriction of $c\in C$ to $O_i$ is a power of $\sigma|_{O_i}$, and $c\mapsto(c|_{O_1},c|_{O_2})$ is a homomorphism $C\to\mathbb Z_p\times\mathbb Z_p$ whose kernel fixes $L$ pointwise, i.e.\ lies in $K=1$.
+\emph{Step 3.} $C$ embeds into $\Z_p\times\Z_p$. On $O_i$, $\sigma$ acts as a regular cyclic group of order $p$, whose centraliser in $\mathrm{Sym}(O_i)$ is the group itself. So the restriction of $c\in C$ to $O_i$ is a power of $\sigma|_{O_i}$, and $c\mapsto(c|_{O_1},c|_{O_2})$ is a homomorphism $C\to\Z_p\times\Z_p$ whose kernel fixes $L$ pointwise, i.e.\ lies in $K=1$.
 
 \emph{Step 4.} The restriction to $O_1$ is injective on $C$. Let $c\in C$, $c\ne1$, act trivially on $O_1$. By step 3, $c$ has order $p$. It fixes $P$ and the $p$ points of $O_1$. By Lemma~\ref{l:flag} applied to $c$, the fixed points of $c$ lie on one line; it contains at least two points of $L$, so it is $L$. Since $K=1$, $c$ acts non-trivially on $O_2$, as a non-trivial power of a $p$-cycle, so it fixes no point of $O_2$. Hence $c$ has exactly $k=p+1$ fixed points, which Theorem~\ref{t:fixed} excludes. So $|C|\le p$ and $C=\langle\sigma\rangle$.
 
 \emph{Sylow subgroups.} If $S$ is a Sylow $p$-subgroup, $S\ne1$, its centre contains an element $z$ of order $p$, and $S\le C_G(z)=\langle z\rangle$. So $|S|=p$.
 
-\emph{Normaliser.} $N=N_G(\langle\sigma\rangle)$ acts on $\langle\sigma\rangle$ by conjugation with kernel $C=\langle\sigma\rangle$, so $N/C$ embeds in $\mathrm{Aut}(\mathbb Z_p)\cong\mathbb Z_{p-1}$. By (H1) $|N/C|$ is odd, so it divides the odd part of $p-1$, which is $(p-1)/4$ for $p\equiv5\pmod8$. Hence $|N|$ divides $p(p-1)/4$. \qed
+\emph{Normaliser.} $N=N_G(\langle\sigma\rangle)$ acts on $\langle\sigma\rangle$ by conjugation with kernel $C=\langle\sigma\rangle$, so $N/C$ embeds in $\mathrm{Aut}(\Z_p)\cong\Z_{p-1}$. By (H1) $|N/C|$ is odd, so it divides the odd part of $p-1$, which is $(p-1)/4$ for $p\equiv5\pmod8$. Hence $|N|$ divides $p(p-1)/4$. \qed
 
 For $n=26$, $p=13$, this gives Corollary~\ref{c:26}: $|N_G(\langle\sigma\rangle)|$ divides $13\cdot3=39$.
 
 \begin{remark}\label{r:noH}
-Step 1 can be proved without (H1). If some $c\in C$ interchanges $O_1$ and $O_2$, the stabiliser $C_0$ of $O_1$ in $C$ has index $2$, and steps 2--4 applied to $C_0$ (step 2 still needs (H1), but only for elations of order $2$) give $C_0=\langle\sigma\rangle$, so $|C|=2p$ and $C$ contains an involution $\tau$. Since $n$ is not a square, $\tau$ is not a Baer involution, so it is a perspectivity, and since $n$ is even it is an elation. Its centre and axis are fixed by $\sigma$, so they are $P$ and $L$; then $\tau$ fixes $L$ pointwise and cannot interchange $O_1,O_2$, a contradiction. Steps 3 and 4 do not use that there are two orbits: with $s$ orbits of $\sigma$ on $L\setminus\{P\}$, each kept by $C$, the same argument embeds $C$ in $\mathbb Z_p^s$ and shows that the restriction to one orbit is injective.
+Step 1 can be proved without (H1). If some $c\in C$ interchanges $O_1$ and $O_2$, the stabiliser $C_0$ of $O_1$ in $C$ has index $2$, and steps 2--4 applied to $C_0$ (step 2 still needs (H1), but only for elations of order $2$) give $C_0=\langle\sigma\rangle$, so $|C|=2p$ and $C$ contains an involution $\tau$. Since $n$ is not a square, $\tau$ is not a Baer involution, so it is a perspectivity, and since $n$ is even it is an elation. Its centre and axis are fixed by $\sigma$, so they are $P$ and $L$; then $\tau$ fixes $L$ pointwise and cannot interchange $O_1,O_2$, a contradiction. Steps 3 and 4 do not use that there are two orbits: with $s$ orbits of $\sigma$ on $L\setminus\{P\}$, each kept by $C$, the same argument embeds $C$ in $\Z_p^s$ and shows that the restriction to one orbit is injective.
 \end{remark}
 
 \begin{remark}\label{r:p1}
-If $p\equiv1\pmod8$ and $\sigma$ is a semi-elation, steps 1--3 still hold and give $|C_G(\sigma)|\mid p^2$; step 4 fails because the type $k=p+1$ is not excluded.
+For any odd prime $p$ and any semi-elation $\sigma$ of order $p$ of a plane of order $2p$, steps 1--3 hold and give $|C_G(\sigma)|\mid p^2$. Step 4 uses only that there is no collineation of type $p+1$; by Corollary~\ref{c:even} this holds whenever the order of $2$ modulo $p$ is even, and then the whole proof gives $C_G(\sigma)=\langle\sigma\rangle$, $|S|=p$ and $|N_G(\langle\sigma\rangle)|\mid p\,\odd{p-1}$. (The first version said that step 4 fails for $p\equiv1\pmod 8$; by Corollary~\ref{c:even} it goes through unless the order of $2$ modulo $p$ is odd.)
 \end{remark}
 
 \begin{remark}[Positive control]
 In $\mathrm{PG}(2,q)$, $q=3,5$, let $\sigma$ be a single Jordan block $J_3$; it fixes exactly one flag $(P,L)$. The program \texttt{code/hughes\_check.py} computes $C=C_{\mathrm{PGL}(3,q)}(\sigma)$: $|C|=q^2$, its kernel $K$ on $L$ has order $q$ and consists of elations with centre $P$ and axis $L$, and $|C/K|=q$. So the shape of the argument is right, and the difference from $n=2p$ is exactly step 2: in $\mathrm{PG}(2,q)$ there are elations of order $p$ with centre $P$ and axis $L$, which Corollary~\ref{c:2p} excludes for $n=2p$.
 \end{remark}
 
-\section{Planes of order at most 100}\label{s:table}
+\section{Tools for the main theorem}\label{s:tools}
 
-The orders $n\equiv2\pmod4$ with $2<n\le100$ that are not excluded by the Bruck--Ryser theorem~\cite{BR} are
+In Sections~\ref{s:tools}--\ref{s:main}, $p\ge5$ is a prime, $\Pi$ is a projective plane of order $n=2p$, and $v=n^2+n+1=4p^2+2p+1$. For a group $X$ of collineations, $\Fix(X)$ is the set of points and lines fixed by every element of $X$, and $X_x$ is the stabiliser of a point or line $x$. We use freely: two fixed points span a fixed line and two fixed lines meet in a fixed point; if the fixed points contain a quadrangle, $\Fix(X)$ is a subplane, proper if $X\ne1$; since $n$ is not a square, by Bruck's bound a proper subplane of order $m$ has $m^2+m\le n$, so at most $n+1=2p+1$ points.
+
+\begin{lemma}\label{l:config}
+Let $\mathcal S$ be a set of at least $4$ points, not all collinear, containing no quadrangle. Then there is a unique line containing all points of $\mathcal S$ but one. In particular this line is fixed by every collineation that maps $\mathcal S$ to itself.
+\end{lemma}
+\begin{proof}
+Take three non-collinear points of $\mathcal S$ and a fourth; these four are not a quadrangle, so some line contains at least three points of $\mathcal S$. Let $M$ be a line with the largest number ($\ge3$) of points of $\mathcal S$. If $X,Y\in\mathcal S$ are off $M$, choose $U,W\in\mathcal S\cap M$ not on the line $XY$ (which meets $M$ in at most one point); then $U,W,X,Y$ is a quadrangle. So exactly one point of $\mathcal S$ is off $M$. If $M'\ne M$ also contains all of $\mathcal S$ but one point, then $|\mathcal S|\ge(|\mathcal S|-1)+(|\mathcal S|-1)-1$, i.e.\ $|\mathcal S|\le3$, a contradiction.
+\end{proof}
+
+\begin{lemma}[counting identity; a special case of {\cite[Proposition~2.1]{Ho85}}]\label{l:ho}
+Let $V$ be a group of collineations and $\ell,\ell'$ lines. Then
+\[
+\sum_{\Omega}|\Omega\cap\ell|\,|\Omega\cap\ell'|\,\frac{|V|}{|\Omega|}\;=\;|V|+n\,\bigl|\{a\in V:a\ell=\ell'\}\bigr|,
+\]
+the sum over the $V$-orbits $\Omega$ on points. In particular, if $V_\ell=1$,
+\begin{equation}\label{e:I}
+\sum_{\Omega}c_\Omega^2\,|V_\Omega|=|V|+n,\qquad \sum_\Omega c_\Omega=n+1,\qquad c_\Omega=|\Omega\cap\ell|,
+\end{equation}
+where $|V_\Omega|=|V|/|\Omega|$ is the order of the stabiliser of a point of $\Omega$.
+\end{lemma}
+\begin{proof}
+Count the pairs $(a,x)$ with $a\in V$, $x\in\ell'$, $a^{-1}x\in\ell$. For fixed $a$ there are $|a\ell\cap\ell'|$ of them, which is $n+1$ if $a\ell=\ell'$ and $1$ otherwise; this gives the right-hand side. For fixed $x$ in an orbit $\Omega$ there are $|\Omega\cap\ell|\cdot|V_x|$ of them; summing over $x\in\Omega\cap\ell'$ gives the left-hand side.
+\end{proof}
+
+For a line $\ell$ with $V_\ell=1$ and a point $y\in\ell$ put $T_y=\{a\in V:ay\in\ell\}$; then $|T_y|=c_{\Omega(y)}|V_y|$, and every $a\ne1$ lies in $T_y$ for exactly one $y\in\ell$, namely $y=a^{-1}z$ where $z$ is the point $a\ell\cap\ell$.
+
+\medskip
+\noindent\textbf{Setting (F).} Let $\sigma$ be a collineation of order $p$ of type $1$ (semi-elation) or of type $p+1$, with flag $(P,L)$. Let $r\notin\{2,p\}$ be a prime and $V\ne1$ an elementary abelian $r$-group of collineations, normalised by $\sigma$, with $C_V(\sigma)=1$, and minimal with these properties (any non-trivial $\sigma$-invariant subgroup of such a $V$ again has them, so a minimal one exists). Write $|V|=r^o$ and $H=V\langle\sigma\rangle$.
+
+\begin{lemma}\label{l:frob}
+In Setting (F):
+\begin{enumerate}
+\item[(a)] $r^o\equiv1\pmod p$ and $r^o\ge2p+1$.
+\item[(b)] Every element of $H\setminus V$ is conjugate under $V$ to an element of $\langle\sigma\rangle\setminus\{1\}$.
+\item[(c)] If $x$ is a point or line with $H_x\not\le V$, then $x=ay$ with $a\in V$ and $y\in\Fix(\sigma)$.
+\item[(d)] A $\sigma$-invariant $V$-orbit is $y^V$ for some $y\in\Fix(\sigma)$; for such $y$, $V_y\in\{1,V\}$.
+\item[(e)] If $y,y'\in\Fix(\sigma)$, $V_y=1$ and $y'\in y^V$, then $y'=y$.
+\item[(f)] If a $V$-orbit $\Omega$ is not $\sigma$-invariant, then $\sigma^j\Omega\ne\Omega$ for $0<j<p$; so $\Omega$ meets every $\sigma$-orbit of length $p$ in at most one element, and $\Omega,\sigma\Omega,\dots,\sigma^{p-1}\Omega$ are $p$ distinct orbits with the same stabiliser order and the same number of points on each $\sigma$-fixed line.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\sigma$ permutes $V\setminus\{1\}$ in orbits of length $p$, so $p\mid r^o-1$. Since $r$ is odd, $r^o$ is odd, and the smallest odd number $>1$ that is $\equiv1\pmod p$ is $2p+1$.
+(b) If $a\in V$ normalises $\langle\sigma\rangle$, then $a\sigma a^{-1}\sigma^{-1}\in V\cap\langle\sigma\rangle=1$, so $a\in C_V(\sigma)=1$. If $a\sigma^ia^{-1}=b\sigma^jb^{-1}\ne1$, then $i=j$ (compare images in $H/V$) and $b^{-1}a\in C_V(\sigma^i)=C_V(\sigma)=1$. So the $|V|$ conjugates of $\langle\sigma\rangle\setminus\{1\}$ under $V$ are disjoint and contain $|V|(p-1)=|H\setminus V|$ elements.
+(c) $H_x$ contains an element $h\notin V$; by (b), $h=a\sigma^ia^{-1}$, $\sigma^i\ne1$. Then $\sigma^i$ fixes $a^{-1}x$, and $\sigma^i$ has the same fixed elements as $\sigma$.
+(d) If $\Omega=x^V$ is $\sigma$-invariant, $H$ is transitive on $\Omega$, and $|\Omega|$ divides $|V|$, so $p$ divides $|H_x|=|H|/|\Omega|$ and $H_x\not\le V$; by (c), $\Omega=y^V$ with $y\in\Fix(\sigma)$. For $y\in\Fix(\sigma)$, $V_y$ is normalised by $\sigma$, so $V_y\in\{1,V\}$ by minimality ($C_{V_y}(\sigma)=1$).
+(e) If $y'=ay$, then $ay=\sigma ay=(\sigma a\sigma^{-1})y$, so $a^{-1}\sigma a\sigma^{-1}\in V_y=1$ and $a\in C_V(\sigma)=1$.
+(f) $\langle\sigma^j\rangle=\langle\sigma\rangle$ for $0<j<p$. If $y$ and $\sigma^jy$ ($0<j<p$) both lie in $\Omega$, then $\sigma^j\Omega\cap\Omega\neq\emptyset$, so $\sigma^j\Omega=\Omega$. The rest holds because $\sigma$ normalises $V$: $V_{\sigma x}=\sigma V_x\sigma^{-1}$ and $\sigma\Omega\cap\sigma\ell=\sigma(\Omega\cap\ell)$.
+\end{proof}
+
+\begin{lemma}\label{l:fixV}
+In Setting (F), suppose that $V$ fixes no element of $\Fix(\sigma)$. Then either $\Fix(V)=\emptyset$ (no fixed point and no fixed line), or $\Fix(V)$ is a subplane $\Pi_0$ of order $m$ with $m^2+m+1=p$; in the second case $m\ge2$ and $V$ acts semi-regularly on the points not in $\Pi_0$.
+\end{lemma}
+\begin{proof}
+Let $x$ be a point fixed by $V$. Since $\sigma$ normalises $V$, it maps $\Fix(V)$ to itself, and $x\notin\Fix(\sigma)$, so the $\sigma$-orbit $\mathcal O$ of $x$ consists of $p\ge5$ points fixed by $V$. If $\mathcal O$ is collinear, its line is fixed by $\sigma$ and (containing two points fixed by $V$) by $V$, which is excluded. If $\mathcal O$ is not collinear and has no quadrangle, the line of Lemma~\ref{l:config} is fixed by $\sigma$ and contains $p-1\ge2$ points fixed by $V$, so it is fixed by $V$, again excluded. So the points fixed by $V$ contain a quadrangle, and $\Fix(V)$ is a proper subplane $\Pi_0$ of order $m$ with $m^2+m+1\le2p+1$. The collineation $\sigma$ acts on its $m^2+m+1$ points without fixed points, so $p\mid m^2+m+1$; this number is odd, so it equals $p$. If $V$ fixes a line, the dual argument shows again that $\Fix(V)$ is such a subplane. As $p\ge5$, $m\ge2$.
+
+Suppose $a\in V\setminus\{1\}$ fixes a point not in $\Pi_0$. Then $\Fix(a)$ contains $\Pi_0$ and that point, so it is a proper subplane of order $m_a$ properly containing $\Pi_0$. Bruck's bound gives $m^2\le m_a$ (for $\Pi_0\subset\Fix(a)$) and $m_a^2<n=2m^2+2m+2$ (for $\Fix(a)\subset\Pi$), so $m^4<2m^2+2m+2$, which is false for $m\ge2$.
+\end{proof}
+
+\begin{lemma}\label{l:S}
+Let $V$ be an abelian group of collineations of odd order with $\Fix(V)=\emptyset$, and $y$ a point with $B=V_y\ne1$. Then $N=|y^V|$ is $3$ or $\Fix(B)$ is a proper subplane containing $y^V$; in the second case $N\le 2p+1$.
+\end{lemma}
+\begin{proof}
+Since $V$ is abelian, $B$ fixes every point of $\mathcal S=y^V$; $N$ is odd and $N>1$ ($V$ fixes no point). If $\Fix(B)$ contains a quadrangle, it is a proper subplane ($B\ne1$) containing $\mathcal S$, with at most $2p+1$ points. Otherwise $\mathcal S$ contains no quadrangle. If $\mathcal S$ is collinear, its line is fixed by $V$; if $\mathcal S$ is not collinear and $N\ge5$, the line of Lemma~\ref{l:config} is fixed by $V$; both contradict $\Fix(V)=\emptyset$. So $N=3$.
+\end{proof}
+
+\begin{lemma}\label{l:seven}
+In Setting (F), suppose $\Fix(V)=\emptyset$ and there is a $\sigma$-orbit $O\subset L$ of length $p$ such that every $a\in V\setminus\{1\}$ lies in $V_y$ for exactly one $y\in O$, and $|V_y|=r^u$ with $1\le u<o$ for $y\in O$. Then we have a contradiction.
+\end{lemma}
+\begin{proof}
+Counting $V\setminus\{1\}$ gives $r^o-1=p(r^u-1)$. Then $r^u-1\mid r^o-1$, so $u\mid o$, and $p=1+r^u+\dots+r^{u(o/u-1)}\equiv1\pmod r$. As $\Fix(V)=\emptyset$, every $V$-orbit has length divisible by $r$, so $r\mid v=4p^2+2p+1\equiv7\pmod r$, hence $r=7$. Then $p\equiv1\pmod7$, so $p\ge29$.
+
+Let $y\in O$ and $N=|y^V|=7^{o-u}$. From $p=(7^uN-1)/(7^u-1)<7^uN/(7^u-1)\le\frac76N$ we get $N>\frac67p>5$, so by Lemma~\ref{l:S}, $\Pi_y=\Fix(V_y)$ is a proper subplane, of order $m_y$, with at least $N>\frac67p$ points. Let $a\in V_y\setminus\{1\}$. Then $\Fix(a)\supseteq\Pi_y$ is a proper subplane; if it were larger than $\Pi_y$, Bruck's bound twice would give $m_y^2\le m_a<\sqrt{2p}$, so $\Pi_y$ would have $m_y^2+m_y+1<\sqrt{2p}+(2p)^{1/4}+1<\frac67p$ points (as $p\ge29$), a contradiction. So $\Fix(a)=\Pi_y$. Since $\sigma$ is transitive on $O$ and $\sigma V_y\sigma^{-1}=V_{\sigma y}$, all $\Pi_y$ ($y\in O$) have the same order $m$.
+
+By Burnside's lemma the number of $V$-orbits on points is $|V|^{-1}\sum_{a\in V}|\Fix(a)|=|V|^{-1}\bigl(v+(7^o-1)(m^2+m+1)\bigr)$, since every $a\ne1$ lies in exactly one $V_y$. So $7^o$ divides $v-(m^2+m+1)=(n-m)(n+m+1)$. An element $a\in V_y\setminus\{1\}$ fixes exactly the $m+1$ points of $\Pi_y$ on a line of $\Pi_y$ and permutes the other $n-m$ points of that line in orbits of length a power of $7$ greater than $1$; so $7\mid n-m$, and then $n+m+1\equiv2n+1=4p+1\equiv5\pmod7$. Hence $7^o\mid n-m$ with $0<n-m<2p$, whereas $7^o=1+p(7^u-1)\ge1+6p$. This is a contradiction.
+\end{proof}
+
+\section{Semi-elations}\label{s:Bthm}
+
+\begin{theorem}\label{t:B}
+Let $p\ge5$ be a prime and $\sigma$ a semi-elation of order $p$ of a projective plane of order $2p$. Let $r\notin\{2,p\}$ be a prime and $V$ an elementary abelian $r$-group of collineations normalised by $\sigma$ with $C_V(\sigma)=1$. Then $V=1$.
+\end{theorem}
+
+\begin{proof}
+Suppose $V\ne1$; we may assume Setting (F). Let $(P,L)$ be the flag of $\sigma$ and $O_1,O_2$ the two $\sigma$-orbits on $L\setminus\{P\}$. Here $\Fix(\sigma)=\{P,L\}$, so by Lemma~\ref{l:frob}(c) a point or line $x$ with $H_x\not\le V$ lies in $P^V$ or $L^V$.
+
+\emph{Step 1: $V_P=V_L=1$.} By Lemma~\ref{l:frob}(d), $V_P,V_L\in\{1,V\}$.
+
+(1a) Suppose $V$ fixes $P$ and $L$. The kernel of $V$ on $L$ is normalised by $\sigma$, so it is $1$ or $V$. If it is $V$, every $a\in V\setminus\{1\}$ is a perspectivity with axis $L$. It is not an elation, because the order of an elation divides $n=2p$ and $r\nmid 2p$. So it is a homology, with centre $Z_a\notin L$. For $a,b\in V\setminus\{1\}$, $b$ commutes with $a$, so it fixes $Z_a$; the only fixed point of $b$ off $L$ is $Z_b$, so $Z_a=Z_b=:Z$. As $\sigma$ normalises $V$, $\sigma$ fixes $Z\notin L$, a contradiction. So $V$ acts faithfully on $L$. If a $V$-orbit $\Omega\subseteq L\setminus\{P\}$ were $\sigma$-invariant, it would be $P^V=\{P\}$ by Lemma~\ref{l:frob}(d). So by Lemma~\ref{l:frob}(f) the $V$-orbits on $L\setminus\{P\}$ fall into $\sigma$-cycles of $p$ orbits of equal length, and $2p$ is $p$ times a sum of such lengths: either all $2p$ orbits have length $1$, contradicting faithfulness, or there is one cycle of orbits of length $2$, impossible for odd $r$.
+
+(1b) Suppose $V$ fixes $L$ and $V_P=1$. Then $P^V\subseteq L$ has $r^o\ge2p+1$ points, so $r^o=2p+1$ and $V$ is regular on $L$. Since $v=2p(2p+1)+1\equiv1\pmod r$, the $r$-group $V$ fixes a point $Q$, and $Q\notin L$. If $V$ fixed two points, the line joining them would meet $L$ in a fixed point; so $Q$ is the only fixed point of $V$, and $\sigma$, normalising $V$, fixes $Q$. But $Q\ne P$, a contradiction.
+
+(1c) Suppose $V$ fixes $P$ and $V_L=1$: this is dual to (1b) (the hypotheses are self-dual).
+
+\emph{Step 2: the equation on $L$.} By Step 1, $V_P=V_L=1$, so \eqref{e:I} holds for $\ell=L$, and $P^V$ is a regular orbit. Let $D=\{a\in V:aP\in L\}$; then $1\in D$, $|D|=|P^V\cap L|$, and $D$ is invariant under conjugation by $\sigma$ (as $\sigma aP=(\sigma a\sigma^{-1})P$ and $\sigma L=L$), so $|D|\equiv1\pmod p$ and $|D|\in\{1,p+1,2p+1\}$. Moreover $P^V\cap L$ is $\sigma$-invariant, so it is $\{P\}$, $\{P\}\cup O_i$ or $L$. Every other $V$-orbit is not $\sigma$-invariant (Lemma~\ref{l:frob}(d)), so by Lemma~\ref{l:frob}(f) it meets each $O_i$ in at most one point, and the orbits meeting $L\setminus P^V$ come in $\sigma$-cycles of $p$ orbits with equal $c_\Omega$ and equal $|V_\Omega|$. If an orbit $\Omega$ meets both $O_1$ and $O_2$, then the cycle of $\Omega$ covers both; otherwise no orbit meeting $O_1$ meets $O_2$. Writing $|V_\Omega|=r^u$, equation~\eqref{e:I} ($n=2p$) gives exactly the following cases:
+\begin{itemize}
+\item[(i-a)] $P^V\cap L=\{P\}$, $2p$ orbits with $c=1$ in two cycles with stabiliser orders $r^{u_1}\le r^{u_2}$: \ $r^o=1+p(r^{u_1}+r^{u_2}-2)$;
+\item[(i-b)] $P^V\cap L=\{P\}$, $p$ orbits with $c=2$: \ $r^o=1+p(4r^u-2)$;
+\item[(ii)] $P^V\cap L=\{P\}\cup O_1$ (say), $p$ orbits with $c=1$ covering $O_2$: \ $r^o=p^2+1+pr^u$;
+\item[(iii)] $P^V\cap L=L$: \ $(2p+1)^2=r^o+2p$, i.e.\ $r^o=v$.
+\end{itemize}
+Two distinct points of $L$ have stabilisers meeting trivially (an element fixing both fixes $L$). In case (i-b) the two points of $\Omega\cap L$ have the same stabiliser ($V$ is abelian), so $u=0$ there.
+
+\emph{Step 3: $\Fix(V)=\emptyset$.} Since $V_P=V_L=1$, Lemma~\ref{l:fixV} applies. Suppose $\Fix(V)=\Pi_0$, of order $m$ with $m^2+m+1=p$. If $\Pi_0$ contained a point $z$ of $L$, it would contain $\sigma z\ne z$ ($z\ne P$ as $V_P=1$), and $L$ would be a line of $\Pi_0$, fixed by $V$. So $L\cap\Pi_0=\emptyset$, and by Lemma~\ref{l:fixV} all stabilisers of points of $L$ are trivial. Moreover $V$ is semi-regular on the $v-p=4p^2+p+1$ points off $\Pi_0$, so $r^o\mid 4p^2+p+1$. In case (i-a), $r^o=1$. In case (i-b), $r^o=2p+1$, and $4p^2+p+1\equiv p+2\not\equiv0\pmod{2p+1}$. In case (ii), $r^o=p^2+p+1$ divides $4p^2+p+1-4(p^2+p+1)=-3(p+1)$, impossible as $p^2+p+1>3(p+1)$. In case (iii), $V$ is regular on all points, but it fixes the points of $\Pi_0$. So $\Fix(V)=\emptyset$, and therefore $r\mid v$ (every point orbit has length divisible by $r$).
+
+\emph{Step 4: the cases.}
+
+(iii) $V$ is an abelian group regular on the points, and (as $V_L=1$) on the lines. Identifying the point $aP$ with $a$, the line $bL$ is the set $bD$, and two distinct translates $bD,b'D$ meet in exactly one element: $D$ is an abelian planar difference set of order $n=2p$. By Jungnickel--Vedder~\cite{JV} (or Wilbrink~\cite{Wil}) this forces $n\in\{2,4\}$ or $8\mid n$, which is false.
+
+(ii), $u=0$: $r^o=p^2+p+1$. For $y\in O_2$, $T_y=\{1\}$; so for $a\ne1$ the point $aL\cap L$ is $ay$ with $y\in\{P\}\cup O_1\subset P^V$, hence lies in $P^V$. Thus any two lines of $L^V$ meet in a point of $P^V$. Now $P^V$ has $N=p^2+p+1$ points, $L^V$ has $N$ lines, each with $p+1$ points of $P^V$, and (by transitivity) each point of $P^V$ lies on $p+1$ lines of $L^V$. Counting pairs of points of $P^V$ on a common line of $L^V$ gives $N\binom{p+1}2=\binom N2$, and two points lie on at most one line; so any two points of $P^V$ lie on exactly one line of $L^V$, and $(P^V,L^V)$ is a subplane of order $p$. Bruck's bound gives $p^2+p\le2p$, a contradiction.
+
+(ii), $u\ge1$: put $X=r^u$. A point $y\in O_2$ has orbit length $N=r^o/X=p+(p^2+1)/X>p\ge5$. By Lemma~\ref{l:S}, $N\le2p+1$, so $(p^2+1)/X\le p+1$, $X>p-1$; as $X$ is odd and $X\ne p$, $X\ge p+2$. Two points of $O_2$ have stabilisers meeting trivially, so $X^2\le r^o$, i.e.\ $N\ge X$. If $N\ne X$ then $N\ge3X>2p+1$. So $N=X$, and $c=X-p=(p^2+1)/X$ satisfies $c(c+p)=p^2+1$ with $c\ge2$; also $c\le p-1$, since $c\ge p$ would give $c(c+p)\ge2p^2$. Then $c^2\equiv1\pmod p$ forces $c=p-1$, and $(p-1)(2p-1)=p^2+1$ gives $p=3$, a contradiction.
+
+(i-b): $u=0$ and $r^o=2p+1=n+1$, but $v=n(n+1)+1\equiv1\pmod{n+1}$, contradicting $r\mid v$.
+
+(i-a), $u_2=0$: then $r^o=1$, a contradiction.
+
+(i-a), $1\le u_1\le u_2$: the orbit lengths are $N_i=r^{o-u_i}$, $N_1\ge N_2=p+(pr^{u_1}-2p+1)/r^{u_2}>p\ge5$. By Lemma~\ref{l:S}, $N_1\le2p+1$; if $u_1<u_2$ then $N_1\ge3N_2>3p$. So $u_1=u_2=u$ and $r^o-1=2p(r^u-1)$. Then $u\mid o$; with $R=r^u$ and $k=o/u$, $2p=1+R+\dots+R^{k-1}$ is a sum of $k$ odd numbers, so $k=2k'$ is even and $2p=(R^{k'}+1)\cdot(R^{k'}-1)/(R-1)$. For $k'\ge2$ both factors are at least $4$, impossible. So $k=2$ and $R=2p-1=n-1$. Now $r\mid n-1$ and $r\mid v\equiv3\pmod r$ give $r=3$, $3^u=2p-1\ge9$, and $N=3^u$. By Lemma~\ref{l:S}, $\Fix(V_y)$ is a proper subplane of order $m$ with $3^u\le m^2+m+1\le2p+1=3^u+2$, and $m^2+m+1$ is odd, so $m^2+m+1\in\{3^u,3^u+2\}$. But if $3\mid m^2+m+1$ then $m\equiv1\pmod3$ and $m^2+m+1\equiv3\pmod9$, so $m^2+m+1\ne3^u$ ($u\ge2$); and $m^2+m+1\equiv2\pmod3$ never holds. A contradiction.
+
+(i-a), $u_1=0<u_2=u$: for $y$ in the cycle covering one $O_i$ (say $O_1$), $T_y=V_y=1$; for $y\in O_2$, $T_y=V_y$ (as $c=1$); and $T_P=\{1\}$. So every $a\ne1$ lies in $V_y$ for exactly one $y\in O_2$. Also $u<o$. Lemma~\ref{l:seven} gives a contradiction.
+
+All cases are impossible, so $V=1$.
+\end{proof}
+
+\section{Collineations of type \texorpdfstring{$p+1$}{p+1}}\label{s:T}
+
+In this section $\tau$ is a collineation of order $p$ of type $p+1$ with flag $(P,L)$. Its fixed points are $P$ and the points of a set $O_1\subset L$ of size $p$; the other $p$ points of $L$ form a $\tau$-orbit $O_2$. Its fixed lines are $L$ and a set $\mathcal L_1$ of $p$ lines through $P$.
+
+\begin{lemma}\label{l:CT}
+Let $G$ be a collineation group of odd order of a projective plane of order $2p$ ($p\ge5$) with Sylow $p$-subgroup $\langle\tau\rangle$, $\tau$ of type $p+1$. Then $C_G(\tau)=\langle\tau\rangle$.
+\end{lemma}
+\begin{proof}
+$C=C_G(\tau)$ maps $\Fix(\tau)$ to itself, so it fixes $L$ (the line through the fixed points), $P$ (the meet of the fixed lines), and the sets $\{P\}\cup O_1$ and $O_2$. The kernel of $C$ on $L$ consists of perspectivities with axis $L$; an elation in it has order dividing $2p$, hence (odd order, Corollary~\ref{c:2p}) is trivial, and a homology in it has its centre, off $L$, fixed by $\tau$, which is impossible. So $C$ acts faithfully on $L$. As $\tau$ is regular on $O_2$, the restriction of $C$ to $O_2$ lies in the centraliser of $\tau|_{O_2}$ in $\mathrm{Sym}(O_2)$, which is $\langle\tau|_{O_2}\rangle\cong\Z_p$. Let $C_0$ be the kernel of $C$ on $O_2$; since $\tau$ is non-trivial on $O_2$, $|C:C_0|=p$, and since $\langle\tau\rangle$ is a Sylow $p$-subgroup of $C$, $|C_0|$ is prime to $p$.
+
+Suppose $c\in C_0$ has prime order $r$; $r\ne2,p$. It fixes $P$ and $O_2$, so at least $p+1\ge6$ points of $L$. If $c$ fixed two points off $L$, these and two fixed points of $L$ not on the line joining them would form a fixed quadrangle; $\Fix(c)$ would be a proper subplane with at least $p+1$ points on a line, so of order $\ge p$, contradicting Bruck's bound. If $c$ fixed exactly one point off $L$, $\tau$ (commuting with $c$) would fix it. So all fixed points of $c$ lie on $L$. Two fixed lines other than $L$ meet in a fixed point, which lies on $L$; so all fixed lines $\ne L$ pass through one point $W\in L$ (if there is at most one such line, take for $W$ a point of $L$ on it, or any point of $L$). Take a fixed point $y\in L$, $y\ne W$. Then $c$ fixes none of the $2p$ lines $\ne L$ through $y$, so $r\mid2p$, a contradiction. Hence $C_0=1$ and $C=\langle\tau\rangle$.
+\end{proof}
+
+\begin{theorem}\label{t:BT}
+Let $p\ge5$ be a prime and $\tau$ a collineation of order $p$ of type $p+1$ of a projective plane of order $2p$. Let $r\notin\{2,p\}$ be a prime and $V$ an elementary abelian $r$-group of collineations normalised by $\tau$ with $C_V(\tau)=1$. Then $V=1$.
+\end{theorem}
+
+\begin{proof}
+Suppose $V\ne1$ and assume Setting (F) with $\sigma=\tau$. The $\tau$-fixed points are $\{P\}\cup O_1$, and by Lemma~\ref{l:frob}(d) each of them has stabiliser $1$ or $V$ in $V$; the same holds for the $\tau$-fixed lines.
+
+\emph{Step 1: $V_L=1$ and $V_P=1$.} Suppose $V$ fixes $L$. If $y,y'$ are $\tau$-fixed points with $V_y=V_{y'}=1$, their orbits are contained in $L$ and have $r^o\ge2p+1$ points, so they both equal $L$ and $y'\in y^V$, so $y=y'$ by Lemma~\ref{l:frob}(e); and if there is one such $y$, then $y^V=L$ contains the other $p\ge1$ $\tau$-fixed points, again contradicting Lemma~\ref{l:frob}(e). So $V$ fixes $\{P\}\cup O_1$ pointwise and acts on $O_2$. A $V$-orbit in $O_2$ is not $\tau$-invariant (Lemma~\ref{l:frob}(d), as $O_2$ has no $\tau$-fixed point), so the $V$-orbits in $O_2$ form one $\tau$-cycle of $p$ orbits of equal length, i.e.\ of length $1$. Thus $V$ fixes $L$ pointwise and consists of perspectivities with axis $L$; as in Step (1a) of the proof of Theorem~\ref{t:B}, they are homologies with a common centre off $L$ fixed by $\tau$, a contradiction. The type $p+1$ is self-dual, so dually $V_P=1$.
+
+\emph{Step 2: the equation on $L$.} Let $A$ be the set of $\tau$-fixed points $y\in L$ with $V_y=1$; then $P\in A$, and at most one $\tau$-fixed point of $L$ is fixed by $V$ (two would force $V$ to fix $L$), so $|A|\in\{p,p+1\}$. For $y\in A$, the set $y^V\cap L\setminus\{y\}$ is $\tau$-invariant and contains no $\tau$-fixed point (Lemma~\ref{l:frob}(e)), so it is $\emptyset$ or $O_2$; by Lemma~\ref{l:frob}(e) again, it is $O_2$ for at most one $y_1\in A$. If $O_2$ is not contained in such an orbit $y_1^V$, the orbits meeting $O_2$ are not $\tau$-invariant, so (Lemma~\ref{l:frob}(f)) they form one cycle of $p$ orbits with $c=1$ and a common stabiliser order $r^u$. Equation~\eqref{e:I} for $\ell=L$, $\sum c_\Omega^2|V_\Omega|=r^o+2p$, gives:
+\begin{itemize}
+\item[($\beta$1)] $|A|=p+1$, $O_2\subset y_1^V$: \ $(p+1)^2+p=r^o+2p$, so $r^o=p^2+p+1$;
+\item[($\beta$1$'$)] $|A|=p$, $O_2\subset y_1^V$: \ $(p+1)^2+(p-1)+r^o=r^o+2p$, impossible;
+\item[($\beta$2)] $|A|=p+1$, no $y_1$: \ $(p+1)+pr^u=r^o+2p$, so $r^o=1+p(r^u-1)$, $u\ge1$;
+\item[($\beta$3)] $|A|=p$, no $y_1$: \ $p+r^o+pr^u=r^o+2p$, so $u=0$.
+\end{itemize}
+
+\emph{Step 3: case ($\beta$1).} For $y\in\{y_1\}\cup O_2$, $|T_y|=p+1$, and for the other $y\in A$, $T_y=\{1\}$. So for $a\ne1$ the point $aL\cap L=ay$ lies in $y_1^V$. Exactly as in case (ii), $u=0$, of the proof of Theorem~\ref{t:B}, $(y_1^V,L^V)$ is a subplane of order $p$, contradicting Bruck's bound.
+
+\emph{Step 4: case ($\beta$3).} Here $V$ fixes a point $y_0\in O_1$. The lines of $L^V$ pass through $y_0$ and are $r^o\ge2p+1$ in number, so $r^o=2p+1$ and $V$ is regular on the pencil of $y_0$. If $a\in V\setminus\{1\}$ fixed a point $z\ne y_0$, it would fix the line $y_0z$; so $y_0$ is the only fixed point of every $a\ne1$. The $4p^2=(2p+1)(2p-1)+1$ lines not through $y_0$ give, since $V$ is an $r$-group with $r\mid2p+1$, a line $M$ fixed by $V$, $y_0\notin M$; and if $a\ne1$ fixed another line $M'\not\ni y_0$, the point $M\cap M'\ne y_0$ would be fixed by $a$. So $V$ is semi-regular on the points $\ne y_0$ and on the lines $\ne M$; $M$ is the only line fixed by $V$, so $\tau$ fixes $M$, and $M\ne L$, so $M\in\mathcal L_1$ and $P\in M$. The point orbits are $\{y_0\}$, the points of $M$ (one orbit, $=P^V$), and $2p-1$ regular orbits $\Omega_1,\dots,\Omega_{2p-1}$; the line orbits are $\{M\}$, the pencil of $y_0$, and $2p-1$ regular orbits $\Lambda_1,\dots,\Lambda_{2p-1}$. For $\ell\in\Lambda_j$ put $c_{ij}=|\Omega_i\cap\ell|$ (independent of the choice of $\ell$). Lemma~\ref{l:ho} for $\ell\in\Lambda_j$, $\ell'\in\Lambda_{j'}$ (the orbit $\{y_0\}$ contributes $0$, the orbit $M$ contributes $1$) gives
+\[
+\sum_i c_{ij}c_{ij'}=2p+2p\,\delta_{jj'},\qquad \sum_ic_{ij}=2p .
+\]
+The $\tau$-invariant orbits among the $\Omega_i$ are the orbits $y^V$, $y\in O_1\setminus\{y_0\}$ (Lemma~\ref{l:frob}(d)); they are $p-1$ distinct orbits by Lemma~\ref{l:frob}(e) (and differ from $P^V$, $\{y_0\}$). The remaining $p$ orbits $\Omega_i$ form one $\tau$-cycle. Dually, the orbits $\ell^V$, $\ell\in\mathcal L_1\setminus\{M\}$, are $p-1$ distinct $\tau$-invariant $\Lambda_j$ (these lines do not pass through $y_0$, as $Py_0=L$). For such $\ell$ and $y\in O_1\setminus\{y_0\}$, the set $\{a\in V:ay\in\ell\}$ is invariant under conjugation by $\tau$ and does not contain $1$ ($y\notin\ell$), so its size $c_{ij}$ is divisible by $p$. Since $\sum_ic_{ij}^2=4p<p^2$, all these $c_{ij}$ are $0$. On the $\tau$-cycle of $p$ orbits, $c_{ij}$ is constant ($\tau$ maps $\Omega_i\cap\ell$ to $\tau\Omega_i\cap\ell$), equal to $e$ with $pe=2p$, so $e=2$. Then for two distinct $\tau$-invariant $\Lambda_j,\Lambda_{j'}$ (there are $p-1\ge2$), $\sum_ic_{ij}c_{ij'}=4p\ne2p$, a contradiction.
+
+\emph{Step 5: $\Fix(V)$.} Cases ($\beta$1$'$) and ($\beta$3) are the cases in which $V$ fixes a point of $O_1$, and they are impossible; dually $V$ fixes no line of $\mathcal L_1$. With $V_P=V_L=1$, $V$ fixes no element of $\Fix(\tau)$, so Lemma~\ref{l:fixV} applies. The only remaining case is ($\beta$2).
+
+\emph{Step 6: case ($\beta$2).} For $y\in O_2$, $T_y=V_y$ ($c=1$), and for $y\in A$, $T_y=\{1\}$; so every $a\ne1$ lies in $V_y$ for exactly one $y\in O_2$. If $\Fix(V)=\Pi_0$ is a subplane as in Lemma~\ref{l:fixV}, then $V$ is semi-regular off $\Pi_0$, so the points $y\in O_2$, with $V_y\ne1$, lie in $\Pi_0$, $V_y=V$, $u=o$, and $r^o=1+p(r^o-1)$, impossible. If $\Fix(V)=\emptyset$, then $u<o$ (as $V_y\ne V$) and Lemma~\ref{l:seven} with $O=O_2$ gives a contradiction.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{t:main}, \ref{t:even} and Proposition~\ref{p:fano}}\label{s:main}
+
+Let $p\ge5$, $\Pi$ of order $2p$, and $G$ a collineation group of $\Pi$ with $p\mid|G|$. By (H1), $|G|$ is odd, so $G$ is solvable~\cite{FT}, and $C_G(F(G))\le F(G)$.
+
+\begin{lemma}\label{l:sylow}
+Every $p$-subgroup $S_0\ne1$ of $G$ fixes a flag $(P_0,L_0)$, acts faithfully on $L_0$ and on the pencil of $P_0$, and embeds in $\Z_p\times\Z_p$. If $|S_0|=p^2$, then $P_0$ is the only point of $L_0$ and $L_0$ the only line through $P_0$ fixed by $S_0$.
+\end{lemma}
+\begin{proof}
+As $v\equiv1\pmod p$, $S_0$ fixes a point $P_0$, and as $2p+1\equiv1$, a line $L_0$ through it. The kernel of $S_0$ on $L_0$ consists of perspectivities with axis $L_0$ of $p$-power order: an elation of order $p$ is excluded by Corollary~\ref{c:2p}, and a homology has order dividing $n-1=2p-1$. So $S_0$ is faithful on $L_0$. Its orbits on the $2p$ points of $L_0\setminus\{P_0\}$ have length $1$ or $p$, there are at most two of length $p$, and on each of them $S_0$ induces a $p$-subgroup of $\mathrm{Sym}(p)$, of order $p$. So $S_0$ embeds in $\Z_p\times\Z_p$; if $|S_0|=p^2$ there are two orbits of length $p$ and no further fixed point. The pencil of $P_0$ is treated dually.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+By Lemma~\ref{l:sylow}, $|S|\in\{p,p^2\}$ and $S$ is abelian. The elements of order $p$ are semi-elations or of type $p+1$ (Lemma~\ref{l:flag}, Corollary~\ref{c:2p}).
+
+\emph{Case A: $S$ contains a semi-elation $\sigma$.} By steps 1--3 of the proof of Theorem~\ref{t:cent} (Remark~\ref{r:p1}), $C_G(\sigma)$ is a $p$-group, so $C_G(\sigma)=S$ (it contains the abelian group $S$, a Sylow $p$-subgroup). Let $r\ne p$ be a prime dividing $|F(G)|$; then $r$ is odd, and $V=\Omega_1(Z(O_r(G)))\ne1$ is an elementary abelian normal $r$-subgroup of $G$, normalised by $\sigma$, with $C_V(\sigma)\le V\cap S=1$. This contradicts Theorem~\ref{t:B}. So $F(G)=O_p(G)\le S$, and since $S$ is abelian, $S\le C_G(F(G))\le F(G)$. Hence $S=F(G)\trianglelefteq G$.
+
+\emph{Case B: $S$ contains no semi-elation.} Then $|S|=p$: if $|S|=p^2$, let $(P_0,L_0)$ be as in Lemma~\ref{l:sylow}. Let $K_1,K_2$ be the subgroups of $S$ fixing pointwise one of the two $S$-orbits on $L_0\setminus\{P_0\}$, and $K_1^*,K_2^*$ the dual subgroups for the pencil of $P_0$. These have order $p$ (the restriction maps $S\to\Z_p\times\Z_p$ are isomorphisms), and $S$ has $p+1\ge6$ subgroups of order $p$, so some $s\in S$ of order $p$ lies in none of them. Then $s$ fixes only $P_0$ on $L_0$ and only $L_0$ through $P_0$. If $s$ were of type $p+1$ with flag $(P_s,L_s)$, then $L_s\ne L_0$ (as $L_0$ has only one fixed point); $P_0\in L_s$ since $P_0$ is fixed; if $P_s\ne P_0$, the fixed line $L_0\ni P_0$ would pass through $P_s$, forcing $L_0=P_0P_s=L_s$; so $P_s=P_0$, and $s$ would fix $p+1$ lines through $P_0$. This contradiction shows that $s$ is a semi-elation, contrary to the hypothesis of Case B; hence $|S|=p$, and $S=\langle\tau\rangle$ with $\tau$ of type $p+1$. By Lemma~\ref{l:CT}, $C_G(\tau)=S$, and as in Case A, using Theorem~\ref{t:BT}, $F(G)=S\trianglelefteq G$.
+
+In both cases $S=F(G)$ is normal, proving (a). The argument of Case B shows that a group of order $p^2$ contains semi-elations; its elements in $K_1\cup K_2$ fix $P_0$ and the $p$ points of one orbit, so they are of type $p+1$.
+
+(b), (c): if $|S|=p$, $S=\langle s\rangle$ and $C_G(S)=S$ (Case A or Lemma~\ref{l:CT}); $G/S$ embeds in $\mathrm{Aut}(\Z_p)\cong\Z_{p-1}$, so it is cyclic of odd order dividing $\odd{p-1}$, and $G$ maps $\Fix(s)$ to itself, so it fixes the flag of $s$.
+
+(d): if $|S|=p^2$, we are in Case A; $\Fix(S)\subseteq\Fix(\sigma)=\{P,L\}$ and, $S$ being abelian, $S$ fixes $P$ and $L$. As $G$ normalises $S$, $G$ fixes $P$ and $L$ and permutes the two $S$-orbits $O_1,O_2$ on $L\setminus\{P\}$; as $|G|$ is odd, it fixes each. So $G$ normalises the subgroups $K_i$ of $S$ fixing $O_i$ pointwise, $S=K_1\times K_2$, and $C_G(S)\le C_G(\sigma)=S$. Hence $G/S$ embeds in $\mathrm{Aut}(K_1)\times\mathrm{Aut}(K_2)\cong\Z_{p-1}^2$, and $|G/S|$ is odd, so it divides $\odd{p-1}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:even}]
+By Corollary~\ref{c:even}, every collineation of order $p$ is a semi-elation. By Theorem~\ref{t:main}(d) a Sylow subgroup of order $p^2$ would contain an element of type $p+1$; so $|S|=p$, and Theorem~\ref{t:main}(c) applies. Since $|G/S|$ is prime to $p$, $G=S\rtimes T$ with $T\cong G/S$ cyclic (Schur--Zassenhaus), and $T$ acts faithfully on $S$ since $C_G(S)=S$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:fano}]
+Let $\rho\in T\setminus\{1\}$. Since $C_G(\sigma)=S$ (Theorem~\ref{t:main}(c)), $\rho\sigma\rho^{-1}=\sigma^k$ with $k\not\equiv1\pmod p$. The group $G$ fixes $P$ and $L$, and $\rho$, of odd order, fixes each of the two $\sigma$-orbits $O_1,O_2$ on $L\setminus\{P\}$. Choose $y_i\in O_i$ and identify $\sigma^jy_i$ with $j\in\Z_p$; writing $\rho y_i=\sigma^by_i$, we get $\rho(\sigma^jy_i)=\sigma^{kj}\rho y_i$, i.e.\ $\rho$ acts on $O_i$ as $j\mapsto kj+b$, which has exactly one fixed point. So $\rho$ fixes exactly three points of $L$ (namely $P$ and one point of each $O_i$), and dually exactly three lines through $P$: $L,\ell_1,\ell_2$.
+
+Suppose first that $\rho$ has prime order $r$ ($r$ odd). On a fixed line the non-fixed points fall into orbits of length $r$, so each fixed line carries a number of fixed points $\equiv2p+1\equiv3\pmod r$ (the last congruence from $L$). On $\ell_i$ this number is at least $1$ ($P$), hence at least $3$. Choosing fixed points $Q_1,Q_2\ne P$ on $\ell_1$ and $R_1,R_2\ne P$ on $\ell_2$ gives a fixed quadrangle, so $\Fix(\rho)$ is a subplane; its line $L$ has exactly $3$ points, so it has order $2$.
+
+In general let $\rho'$ be a power of $\rho$ of prime order; it is in $T\setminus\{1\}$, so $F'=\Fix(\rho')$ is a Fano plane through $P$ and $L$. As $\rho$ commutes with $\rho'$, it maps $F'$ to itself and fixes $P$ and $L$; it permutes the two lines of $F'$ through $P$ other than $L$ and, having odd order, fixes both, so these are $\ell_1,\ell_2$. Hence $\rho$ fixes the sets $(L\cap F')\setminus\{P\}$ and $(\ell_1\cap F')\setminus\{P\}$ of size $2$, and, having odd order, fixes their four points. These form a quadrangle, so $\Fix(\rho)$ is a subplane of $F'$ containing a quadrangle, i.e.\ $\Fix(\rho)=F'$. If $\rho_1,\rho_2\in T$ have different prime orders, $\Fix(\rho_1)=\Fix(\rho_1\rho_2)=\Fix(\rho_2)$ (both are powers of $\rho_1\rho_2$, $T$ being cyclic), and elements of the same prime order generate the same subgroup of the cyclic group $T$. So all $\rho\in T\setminus\{1\}$ have the same fixed structure $F$, and $T$ is semi-regular off $F$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{p:fano} gives $|T|\mid 2p-2$ ($T$ is semi-regular on the $2p-2$ points of $L$ off $F$), which adds nothing to $|T|\mid\odd{p-1}$. We do not know a general argument excluding $T\ne1$; for $n=26$ it is the question whether $|G|=39$ is possible when $13\mid|G|$.
+\end{remark}
+
+\section{Tables}\label{s:table}
+
+\emph{Elations of order $n/2$ ($n\le100$).} The orders $n\equiv2\pmod4$ with $2<n\le100$ that are not excluded by the Bruck--Ryser theorem~\cite{BR} are
 \[
 n=10,\,18,\,26,\,34,\,50,\,58,\,74,\,82,\,90,\,98 ,
 \]
@@ -173,19 +453,55 @@ $n$ & $p$ & BR & HUG & STDQ & HAD \\
 
 \emph{Positive controls.} The same program checks that all four conditions pass for the elations of $\mathrm{PG}(2,q)$, $q=4,8,9,16,25,27,32,49,64,81$. Program \texttt{code/halfgroup\_posctl.py} builds, in $\mathrm{PG}(2,q)$ for $q=4,8,16$, the elation group $x\mapsto x+tz$ ($t$ in an additive subgroup of index $2$) of order $q/2$ with centre $(1:0:0)$ and axis $z=0$, forms the matrix $H$ of step (4), and checks $HH^{\mathsf T}=qI$; it also checks the conference matrices for homology groups of order $(q-1)/2$, $q=5,7,9,11,13,25,27$. All checks pass (\texttt{code/expected/halfgroup\_posctl.log}).
 
+\emph{The collineation group ($n\le200$).} For the orders $n=2p\le200$ allowed by Bruck--Ryser, Theorems~\ref{t:main} and~\ref{t:even} give the following, in the case that $p$ divides $|\mathrm{Aut}\,\Pi|$ (program \texttt{code/table\_2p.py}):
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$n$ & $p$ & order of $2$ mod $p$ & if $p\mid|G|$, $G=\mathrm{Aut}\,\Pi$ \\
+\midrule
+10 & 5 & 4 & $|G|\mid5$ (but no plane exists~\cite{Lam}) \\
+26 & 13 & 12 & $|G|\mid13\cdot3$ \\
+34 & 17 & 8 & $G\cong\Z_{17}$ \\
+58 & 29 & 28 & $|G|\mid29\cdot7$ \\
+74 & 37 & 36 & $|G|\mid37\cdot9$ \\
+82 & 41 & 20 & $|G|\mid41\cdot5$ \\
+106 & 53 & 52 & $|G|\mid53\cdot13$ \\
+122 & 61 & 60 & $|G|\mid61\cdot15$ \\
+146 & 73 & 9 & $|G|\mid73\cdot9$ or $|G|\mid73^2\cdot9^2$ \\
+178 & 89 & 11 & $|G|\mid89\cdot11$ or $|G|\mid89^2\cdot11^2$ \\
+194 & 97 & 48 & $|G|\mid97\cdot3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In all cases $G$ fixes a flag and has a normal Sylow $p$-subgroup. For $202\le n=2p\le394$ the admissible orders are $n=202,218,226,274,298,314,346,362,386,394$; for all of them the order of $2$ modulo $p$ is even, and Theorem~\ref{t:even} gives $|G|\mid p\,\odd{p-1}$ (for example $n=386$: $|G|\mid193\cdot3$). The orders $n\equiv2\pmod4$, $n\le400$, allowed by Bruck--Ryser that are not twice a prime are $18,50,90,98,130,162,170,234,242,250,290,306,338,370$; for them only Lemma~\ref{l:lander} applies.
+
+{\sloppy\emph{Checks for Sections~\ref{s:tools}--\ref{s:main}.} These programs are controls; the proofs do not depend on them.
+\texttt{code/identity\_check.py} checks the identity of Lemma~\ref{l:ho} in its general form $\sum_\Omega c_\Omega^2|V_\Omega|=|V|+n|V_\ell|$ for abelian subgroups $V$ of $\mathrm{PGL}(3,q)$, $q=3,4,5,7$, and lines $\ell$.
+\texttt{code/flag\_controls.py} checks, in $\mathrm{PG}(2,3)$ and $\mathrm{PG}(2,9)$, for collineations $\sigma$ of order $3$ fixing exactly one flag and normalising an abelian group $V$ with $C_V(\sigma)=1$, the statements of Lemma~\ref{l:frob} and the analogue of the case equations of Step~2 of the proof of Theorem~\ref{t:B}; these examples exist because there $p=3$ (Lemma~\ref{l:fixV} needs $p\ge5$), or the number of $\sigma$-orbits on $L\setminus\{P\}$ is not $2$, or $n\not\equiv2\pmod 4$.
+\texttt{code/antiflag\_control.py} checks the two-line identity of Step~4 of the proof of Theorem~\ref{t:BT} for the group of order $q+1$ fixing an antiflag in $\mathrm{PG}(2,q)$, $q=4,16$.
+\texttt{code/case\_arithmetic.py} and \texttt{code/case\_arithmetic\_t.py} solve the case equations of Theorems~\ref{t:B} and~\ref{t:BT} for $p<3000$ and $p<20000$ respectively and confirm that the elementary divisibility conditions alone do not suffice (for example $p^2+p+1$ and $2p+1$ are often prime powers), so that the geometric arguments in cases (ii), (iii), ($\beta$1), ($\beta$3) are needed, and that the survivors are exactly the families treated there.\par}
+
 \section*{Files}
-\texttt{code/conds.py} (table; uses \texttt{fastq.py} and \texttt{hasse.py}), \texttt{code/halfgroup\_posctl.py} (controls for Theorem~\ref{t:elgroup}; uses \texttt{gf.py}), \texttt{code/hughes\_check.py} (Section~\ref{s:fixed} and the control for Theorem~\ref{t:cent}), \texttt{code/expected/} (outputs).
+{\sloppy \texttt{code/conds.py} (first table; uses \texttt{fastq.py} and \texttt{hasse.py}), \texttt{code/halfgroup\_posctl.py} (controls for Theorem~\ref{t:elgroup}; uses \texttt{gf.py}), \texttt{code/hughes\_check.py} (Section~\ref{s:fixed} and the control for Theorem~\ref{t:cent}), \texttt{code/table\_2p.py} (last table), \texttt{code/identity\_check.py}, \texttt{code/flag\_controls.py} (use \texttt{pg.py}), \texttt{code/antiflag\_control.py}, \texttt{code/case\_arithmetic.py}, \texttt{code/case\_arithmetic\_t.py} (checks for Sections~\ref{s:tools}--\ref{s:main}), \texttt{code/expected/} (outputs).\par}
 
 \begin{thebibliography}{99}
 \bibitem{AHT} R.~P.~Anstee, M.~Hall, Jr. and J.~G.~Thompson, Planes of order 10 do not have a collineation of order 5, \emph{J. Combin. Theory Ser. A} 29 (1980), 39--58.
 \bibitem{Bru} R.~H.~Bruck, Difference sets in a finite group, \emph{Trans. Amer. Math. Soc.} 78 (1955), 464--481.
 \bibitem{BR} R.~H.~Bruck and H.~J.~Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949), 88--93.
 \bibitem{Cig} V.~Cigi\'c, A study of the full collineation group of the projective plane of order 26, \emph{Publ. Inst. Math. (Beograd) (N.S.)} 40(54) (1986), 153--159.
+\bibitem{FT} W.~Feit and J.~G.~Thompson, Solvability of groups of odd order, \emph{Pacific J. Math.} 13 (1963), 775--1029.
+\bibitem{Ho85} C.~Y.~Ho, Finite projective planes that admit a strongly irreducible collineation group, \emph{Canad. J. Math.} 37 (1985), 579--611.
+\bibitem{Ho88} C.~Y.~Ho, Projective planes of order 15 and other odd composite orders, \emph{Geom. Dedicata} 27 (1988), 49--64.
 \bibitem{HugI} D.~R.~Hughes, Generalized incidence matrices over group algebras, \emph{Illinois J. Math.} 1 (1957), 545--551.
 \bibitem{HugT} D.~R.~Hughes, Collineations and generalized incidence matrices, \emph{Trans. Amer. Math. Soc.} 86 (1957), 284--296.
+\bibitem{JT} Z.~Janko and Tran van Trung, Projective planes of order 10 do not have a collineation of order 3, \emph{J. Reine Angew. Math.} 325 (1981), 189--209.
+\bibitem{JV} D.~Jungnickel and K.~Vedder, On the geometry of planar difference sets, \emph{European J. Combin.} 5 (1984), 143--148.
 \bibitem{Lam} C.~W.~H.~Lam, L.~Thiel and S.~Swiercz, The non-existence of finite projective planes of order 10, \emph{Canad. J. Math.} 41 (1989), 1117--1123.
+\bibitem{Lan} E.~S.~Lander, Symmetric designs and self-dual codes, \emph{J. London Math. Soc. (2)} 24 (1981), 193--204.
 \bibitem{Sue} C.~Suetake, Projective planes and Hadamard designs, \emph{RIMS K\^oky\^uroku} 1109 (1999), 90--100.
 \bibitem{Sue2} C.~Suetake, Projective planes and Hadamard designs, \emph{J. Combin. Theory Ser. A} 93 (2001), 93--111.
+\bibitem{Whi} S.~H.~Whitesides, Collineations of projective planes of order 10, Parts I and II, \emph{J. Combin. Theory Ser. A} 26 (1979), 249--277.
+\bibitem{Wil} H.~A.~Wilbrink, A note on planar difference sets, \emph{J. Combin. Theory Ser. A} 38 (1985), 94--95.
 \end{thebibliography}
 
 \end{document}

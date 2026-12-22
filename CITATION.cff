@@ -6,7 +6,7 @@ authors:
   - family-names: "Kobayashi"
     given-names: "Yudai"
     alias: "yudaikobayashi"
-abstract: "If n = 2 (mod 4), n > 2, a projective plane of order n has no group of elations of order n/2 with a common centre and axis (such a group gives a Hadamard matrix of order n; this is the case n = 2 (mod 4) of a counting argument of Suetake). In particular a plane of order 2p (p an odd prime) has no elation of order p. For p = 5 (mod 8), every collineation of order p is a semi-elation (fixes exactly one flag), its centraliser is the group it generates, Sylow p-subgroups have order p and the normaliser has order dividing p(p-1)/4. For n = 26 this removes the elation of order 13 left open by Cigic (1986). Derivations and programs were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+abstract: "Let p >= 5 be prime and G a collineation group of a projective plane of order 2p. If p divides |G|, a Sylow p-subgroup S of G is normal (it is the Fitting subgroup), S is Z_p or Z_p x Z_p, G fixes a flag, and |G| divides p(p-1)' or p^2((p-1)')^2, where m' is the odd part of m. If the multiplicative order of 2 modulo p is even (e.g. p = 5 mod 8, p = 17, 41), every collineation of order p fixes exactly one point and one line and |G| divides p(p-1)'; for Fermat primes G = Z_p, and for order 26, |G| is 13 or 39 whenever 13 divides |G|. The basic ingredient: if n = 2 (mod 4), n > 2, a projective plane of order n has no group of elations of order n/2 with a common centre and axis (such a group gives a Hadamard matrix of order n; this is the case n = 2 (mod 4) of a counting argument of Suetake); in particular a plane of order 2p has no elation of order p. Uses Hughes' theorem that the collineation group has odd order and the Feit-Thompson theorem. Derivations and programs were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
 date-released: 2026-12-14
 url: "https://github.com/yudaikobayashi/projective-planes-order-2p-collineations"
 repository-code: "https://github.com/yudaikobayashi/projective-planes-order-2p-collineations"
@@ -19,6 +19,8 @@ keywords:
   - "elation"
   - "Hadamard matrix"
   - "order 26"
+  - "Sylow subgroup"
+  - "Frobenius group"
 preferred-citation:
   type: generic
   title: "Collineations of order p of projective planes of order 2p"
