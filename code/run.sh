@@ -12,3 +12,4 @@ python flag_controls.py > out/flag_controls.out       # Lemma 5.3, Theorem 6.1 c
 python antiflag_control.py > out/antiflag_control.out # Theorem 7.2, Step 4: control
 python case_arithmetic.py > out/case_arithmetic.out   # Theorem 6.1 case equations, p < 3000 (about 3 min; sympy)
 python case_arithmetic_t.py > out/case_arithmetic_t.out # Theorem 7.2 case equations, p < 20000 (sympy)
+python zp2_complements.py > out/zp2_complements.out   # Theorem 1.6(d): complements when S = Z_p^2

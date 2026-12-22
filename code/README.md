@@ -8,6 +8,7 @@
 - `flag_controls.py`: positive controls in PG(2, 3) and PG(2, 9) for Lemma 5.3 and the case equations of Theorem 6.1 (a collineation of order 3 fixing exactly one flag and normalising an abelian group V with C_V(σ) = 1). Uses `pg.py`.
 - `antiflag_control.py`: the two-line identity used in Step 4 of the proof of Theorem 7.2, for the group of order q + 1 fixing an antiflag of PG(2, q), q = 4, 16.
 - `case_arithmetic.py`, `case_arithmetic_t.py`: the case equations of Theorems 6.1 and 7.2 for p < 3000 and p < 20000; they show which solutions survive the elementary divisibility conditions (exactly the families treated by the geometric arguments of the proofs). Need `sympy`.
+- `zp2_complements.py`: for primes p < 3000 with ord_p(2) odd, the orders t > 1 of a complement allowed by Theorem 1.6(d) when S ≅ Z_p × Z_p (standard library only).
 - `pg.py`: small PG(2, q) toolkit (q = 3, 4, 5, 7, 9).
 - `idle.py`: lowers the process priority (Windows; does nothing elsewhere).
 - `run.sh`: all runs; outputs go to `out/`. Expected outputs in `expected/`.
