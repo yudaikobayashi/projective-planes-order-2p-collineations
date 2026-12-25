@@ -180,7 +180,7 @@ end Collineation
 
 /-! ## Hughes' condition (H2) -/
 
-/-- Hughes' necessary condition (H2) (Trans. AMS 86 (1957), Theorem 2.5) for every collineation of
+/-- Hughes' necessary condition (H2) (Trans. AMS 86 (1957), Theorem 3.2 and (i)) for every collineation of
 order `p` with `p + 1` fixed points, in the form used in `semi_elation_of_hughes`. Not proved
 here; it is a hypothesis of the results below. -/
 def HughesCondition (pl : ProjectivePlane P L n) (p : ℕ) : Prop :=

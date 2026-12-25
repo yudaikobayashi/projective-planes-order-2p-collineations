@@ -3,7 +3,7 @@ import Order2p.Flag
 /-!
 # Theorem 1.3 for `p ≡ 5 (mod 8)`, assuming Hughes' condition (H2)
 
-Hughes' necessary condition for a collineation of prime order (Trans. AMS 86 (1957), Theorem 2.5),
+Hughes' necessary condition for a collineation of prime order (Trans. AMS 86 (1957), Theorem 3.2 and (i)),
 in the case used in the paper (`n = 2p`, `p + 1` fixed points), says that
 `x² = n y² + (-1)^((p-1)/2) p z²` has a non-trivial integral solution. This is **not** proved
 here; it enters `semi_elation_of_hughes` as the hypothesis `hHughes`.

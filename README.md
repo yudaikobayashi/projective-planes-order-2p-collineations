@@ -4,14 +4,15 @@
 
 **Theorem 1.7.** If moreover the multiplicative order of 2 modulo p is even (all p ≡ 5 (mod 8), and p = 17, 41, 97, 113, …), every collineation of order p is a semi-elation, |S| = p and |G| divides p·(p−1)′. For a Fermat prime p this gives G ≅ Z_p (order 34: if 17 divides |G| then G ≅ Z₁₇); for order 26: if 13 divides |G| then |G| ∈ {13, 39}.
 
-**Theorem 1.1.** If n ≡ 2 (mod 4) and n > 2, a projective plane of order n has no group of elations of order n/2 with a common centre and a common axis; in particular (Corollary 1.2) a projective plane of order 2p, p an odd prime, has no elation of order p.
+**Theorem 1.1.** If n ≡ 2 (mod 4) and n > 2, a projective plane of order n has no group of elations of order n/2 with a common centre and a common axis; in particular (Corollary 1.2) a projective plane of order 2p, p an odd prime, has no elation of order p. This is not a new statement: it follows from a theorem of Mann (1944) on Latin squares by an argument that Hughes (1957, Illinois J. Math., §4) gave for n = 10. The proof here, by Hadamard matrices, is a different one.
 
 In words: if a plane whose order is twice a prime p has a symmetry of order p at all, its whole symmetry group is small and rigid. It fixes one point and one line through it, and its order divides p times the odd part of p − 1. Theorem 1.1 is the basic ingredient: such a plane has no elation of order p, because a group of elations of half the order would produce a Hadamard matrix of order 2p, and Hadamard matrices of order ≡ 2 (mod 4) do not exist beyond order 2.
 
-Why it matters: Theorems 1.6 and 1.7 hold for an infinite family of orders; the nearest general results we know (Ho 1985 for prime orders, Ho 1988 for orders pq with p, q odd primes) do not cover orders 2p. For n = 26, Theorem 1.1 removes the elation of order 13, one of the types left open by Cigić (1986), and is one of the two ingredients of the proof of Cigić's conjecture on the plane of order 26 ([projective-plane-order-26-cigic-conjecture](https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture)).
+Why it matters: Theorems 1.6 and 1.7 hold for an infinite family of orders; the nearest general results we know (Ho 1985 for prime orders, Ho 1988 for orders pq with p, q odd primes) do not cover orders 2p. For n = 26, Theorem 1.1 (or Mann's theorem) removes the elation of order 13, one of the types left open by Cigić (1986), and is one of the two ingredients of the proof of Cigić's conjecture on the plane of order 26 ([projective-plane-order-26-cigic-conjecture](https://github.com/yudaikobayashi/projective-plane-order-26-cigic-conjecture)).
 
 > **Status.** **Not peer reviewed.** All proofs are by hand (in the paper) and were re-derived and checked separately; the tables, the case equations and the controls were computed.
-> Theorem 1.1 is the case n ≡ 2 (mod 4) of a counting argument of Suetake (1999, 2001), who treated n ≡ 0 (mod 4); we claim no novelty for it beyond that case. Lemma 3.2 is a special case of a theorem of Lander (1981), and the counting identity of Lemma 5.2 is a special case of Ho (1985), Proposition 2.1. We found no statement of Theorems 1.3, 1.4, 1.6, 1.7, 6.1, 7.2, Proposition 1.9 or Lemma 8.4 in the literature we could access (we could not read Hughes' 1957 papers, Cigić's paper, or the books of Dembowski and of Hughes and Piper).
+> *Known results.* Theorem 1.1 and Corollary 1.2 follow from Mann (1944, Corollary 2, p. 250: a Latin square of side 4k + 2 with a subsquare of side 2k + 1 has no orthogonal mate) by the argument of Hughes (1957, Illinois J. Math., §4, pp. 549–550): the elation group gives a subgroup of order n/2 in the additive loop of a planar ternary ring, whose Cayley table is one of n − 1 mutually orthogonal Latin squares. Hughes writes this only for n = 10; the same argument works for every n ≡ 2 (mod 4), n > 2, but we did not find the general statement written down. The proof here is another proof, the case n ≡ 2 (mod 4) of a counting argument of Suetake (1999, 2001), who treated n ≡ 0 (mod 4). Proposition 2.2 is Hughes (1957, Illinois J. Math., Theorem 3.2). Lemma 3.2 is a special case of a theorem of Lander (1981), and the counting identity of Lemma 5.2 is a special case of Ho (1985), Proposition 2.1. 
+> *Literature search.* We did not find Theorems 1.3, 1.4, 1.6, 1.7, 6.1, 7.2, Proposition 1.9 or Lemma 8.4 in the literature we searched. Not consulted, because we could not obtain them: Cigić (1986), Nowlin Brown (1976), and the books of Dembowski and of Hughes and Piper.
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction.
 
 ## Terms
@@ -29,7 +30,7 @@ Numbers as in the paper ([`paper/main.pdf`](paper/main.pdf)).
 
 - **Theorem 1.1.** Let n ≡ 2 (mod 4), n > 2. A projective plane of order n has no group of elations of order n/2 with a common centre and a common axis.
   *Proof idea:* the two orbits of such a group on the lines through each point of the axis give n pairwise orthogonal ±1 vectors of length n, i.e. a Hadamard matrix of order n, which needs 4 | n.
-- **Corollary 1.2.** Let p be an odd prime. A projective plane of order 2p has no elation of order p (in particular, order 26 has no elation of order 13).
+- **Corollary 1.2.** Let p be an odd prime. A projective plane of order 2p has no elation of order p (in particular, order 26 has no elation of order 13). Theorem 1.1 and Corollary 1.2 also follow from Mann (1944); see Status.
 - **Theorem 1.3.** Let p ≡ 5 (mod 8) be prime. Every collineation of order p of a projective plane of order 2p is a semi-elation.
 - **Theorem 1.4.** Let p ≡ 5 (mod 8) be prime, G the collineation group of a projective plane of order 2p, and σ ∈ G of order p. Then C_G(σ) = ⟨σ⟩, the Sylow p-subgroups of G have order p, and |N_G(⟨σ⟩)| divides p(p−1)/4.
 - **Corollary 1.5.** For n = 26: every collineation σ of order 13 is a semi-elation, C_G(σ) = ⟨σ⟩, 13² does not divide |G|, and |N_G(⟨σ⟩)| divides 39.
@@ -38,7 +39,7 @@ Numbers as in the paper ([`paper/main.pdf`](paper/main.pdf)).
 - **Theorem 1.7.** If p ≥ 5 and the order of 2 modulo p is even, every collineation of order p is a semi-elation, and if p | |G| then G = ⟨σ⟩ ⋊ T with σ a semi-elation and T cyclic of order dividing (p−1)′, acting faithfully. (Contains Theorem 1.3 and strengthens Theorem 1.4: N_G(⟨σ⟩) = G.)
 - **Corollary 1.8.** Fermat primes p ≥ 5: if p | |G| then G ≅ Z_p. Order 26: if 13 | |G| then |G| ∈ {13, 39}.
 - **Proposition 1.9.** In all cases of Theorem 1.6, G = S ⋊ T with T cyclic; if T ≠ 1, all non-trivial elements of T fix the same subplane of order 2 (a Fano plane) through the fixed flag, and T is semi-regular off it.
-- **Proposition 2.2** (Hughes 1957; self-contained proof). If n ≡ 2 (mod 4), n > 2, a plane of order n has no collineation of order 2.
+- **Proposition 2.2** (Hughes 1957, Illinois J. Math., Theorem 3.2 and Corollary, pp. 548–549; self-contained proof). If n ≡ 2 (mod 4), n > 2, a plane of order n has no collineation of order 2.
 - **Lemma 3.2** (Lander 1981, special case; proof included). If n is divisible by an odd power of 2 and q is an odd prime with the order of 2 modulo q even, a collineation of order q fixes an odd number of points.
 - **Theorems 6.1 and 7.2.** Let p ≥ 5, σ a collineation of order p of a plane of order 2p (a semi-elation or of type p + 1), r ≠ 2, p a prime, and V an elementary abelian r-group normalised by σ with C_V(σ) = 1. Then V = 1.
 
@@ -63,9 +64,9 @@ Numbers as in the paper ([`paper/main.pdf`](paper/main.pdf)).
 
 **Open.** S ≅ Z_p × Z_p and S generated by a collineation of type p + 1 are not excluded when the order of 2 modulo p is odd (p = 73, 89, …); the complement T is not excluded in general (for n = 26, |T| ∈ {1, 3}; for S ≅ Z_p², t = 3 and 5 always pass the condition above); nothing is said when p does not divide |G|, or for orders n ≡ 2 (mod 4) that are not twice a prime (18, 50, 90, 98, …) beyond Lemma 3.2.
 
-**Dependencies.** (H1) Hughes (1957): for n ≡ 2 (mod 4), n > 2, a plane of order n has no collineation of order 2, so every collineation group has odd order. We could not read Hughes' papers, so the paper proves (H1) itself (Proposition 2.2: an involution is a Baer involution or an elation; an involutory elation would give n pairwise orthogonal ±1 vectors of length n²/2 ≡ 2 (mod 4), the same counting as for Theorem 1.1). (H2) Hughes' equation for a collineation of prime order (Theorem 2.5 of the Transactions paper) is used only in the first proof of Theorem 1.3; its statement was taken from secondary accounts and its arithmetic redone, and Corollary 3.3 gives a second proof without it. Theorems 1.4, 1.6, 1.7 and Proposition 1.9 use (H1), and Theorems 1.6 and 1.7 also use the Feit–Thompson theorem. Also used: Bruck–Ryser (1949), Bruck's bound on proper subplanes (1955), and Jungnickel–Vedder (1984) or Wilbrink (1985) on abelian planar difference sets.
+**Dependencies.** (H1) Hughes (1957, Illinois J. Math., Theorem 3.2): for n ≡ 2 (mod 4), n > 2, a plane of order n has no collineation of order 2, so every collineation group has odd order. The paper also proves (H1) itself (Proposition 2.2: an involution is a Baer involution or an elation; an involutory elation would give n pairwise orthogonal ±1 vectors of length n²/2 ≡ 2 (mod 4), the same counting as for Theorem 1.1). (H2) Hughes' equation for a collineation of prime order (Theorems 3.1 and 3.2 of the Transactions paper, in the simplified form (i) given after them; earlier versions of this page cited it wrongly as Theorem 2.5) is used only in the first proof of Theorem 1.3; Corollary 3.3 gives a second proof without it. Theorems 1.4, 1.6, 1.7 and Proposition 1.9 use (H1), and Theorems 1.6 and 1.7 also use the Feit–Thompson theorem. Also used: Bruck–Ryser (1949), Bruck's bound on proper subplanes (1955), and Jungnickel–Vedder (1984) or Wilbrink (1985) on abelian planar difference sets.
 
-For n ≤ 100, the cases n = 10, 26, 34, 58, 74, 82 (elation of prime order n/2) pass the Bruck–Ryser condition and Hughes' rational conditions and are excluded only by Theorem 1.1.
+For n ≤ 100, the cases n = 10, 26, 34, 58, 74, 82 (elation of prime order n/2) pass the Bruck–Ryser condition and Hughes' rational conditions and are excluded by Theorem 1.1 (or by Mann's theorem).
 
 ## Contents
 
@@ -126,5 +127,9 @@ Paper and text: CC BY 4.0 (attribution required). Code and Lean: MIT. See [`LICE
 - D. R. Hughes, Collineations and generalized incidence matrices, *Trans. Amer. Math. Soc.* 86 (1957), 284–296.
 - D. Jungnickel and K. Vedder, On the geometry of planar difference sets, *European J. Combin.* 5 (1984), 143–148.
 - E. S. Lander, Symmetric designs and self-dual codes, *J. London Math. Soc. (2)* 24 (1981), 193–204.
+- H. B. Mann, On orthogonal Latin squares, *Bull. Amer. Math. Soc.* 50 (1944), 249–257.
+- J. M. Nowlin Brown, Odd order elations in projective planes of certain even orders, *Proc. 7th Southeastern Conf.* (1976), 191–202 (not obtained; review only).
+- E. T. Parker and L. Somer, A partial generalization of Mann's theorem concerning orthogonal Latin squares, *Canad. Math. Bull.* 31 (1988), 409–413 (restates Mann's theorem as Theorem 1).
 - C. Suetake, Projective planes and Hadamard designs, *RIMS Kôkyûroku* 1109 (1999), 90–100; *J. Combin. Theory Ser. A* 93 (2001), 93–111.
+- C. Suetake, Projective planes and divisible designs, *Int. J. Math. Game Theory Algebra* 11 (2001), 15–33 (review only).
 - H. A. Wilbrink, A note on planar difference sets, *J. Combin. Theory Ser. A* 38 (1985), 94–95.
